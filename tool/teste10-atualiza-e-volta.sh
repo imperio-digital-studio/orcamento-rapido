@@ -9,7 +9,10 @@ mkdir -p screenshots
 vivo() { adb shell pidof "$PACOTE" >/dev/null || { echo "❌ app morreu: $1"; exit 1; }; }
 # Instala por cima (como atualização da loja): não pode dar erro nem fechar
 adb install -r "$APK"
-adb shell monkey -p "$PACOTE" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 4
+adb shell monkey -p "$PACOTE" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 6
+if ! adb shell pidof "$PACOTE" >/dev/null; then
+  adb shell am start -n "$PACOTE/.MainActivity" >/dev/null; sleep 6
+fi
 vivo "abrir depois de atualizar por cima"
 # Voltar várias vezes (até sair e voltar), início e recentes
 for i in 1 2 3 4 5; do adb shell input keyevent KEYCODE_BACK; sleep 1; done

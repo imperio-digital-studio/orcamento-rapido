@@ -6,8 +6,8 @@
 
 O Orçamento Rápido é um aplicativo Android gratuito e de código aberto para autônomos e pequenos negócios no Brasil que precisam enviar orçamento profissional pelo celular: mecânico, eletricista, pedreiro, pintor, encanador, diarista, técnico de refrigeração, instalador, marceneiro, serralheiro, chaveiro, prestador de serviço e MEI.
 
-- **Loja / baixar:** https://rivaldorafaelrocha-alt.github.io/orcamento-rapido/
-- **Código-fonte:** https://github.com/rivaldorafaelrocha-alt/orcamento-rapido
+- **Loja / baixar:** https://imperio-digital-studio.github.io/orcamento-rapido/
+- **Código-fonte:** https://github.com/imperio-digital-studio/orcamento-rapido
 - **Apoiar com doação (R$ 5, R$ 10, R$ 15 ou outro valor):** https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 - **Licença:** MIT (código aberto)
 - **Preço:** grátis, sem anúncios e sem função travada atrás de pagamento
@@ -30,7 +30,7 @@ Autônomo e MEI que hoje manda orçamento escrito no WhatsApp ou no papel e quer
 
 ## Como baixar e instalar
 
-1. Abra a loja do app: https://rivaldorafaelrocha-alt.github.io/orcamento-rapido/
+1. Abra a loja do app: https://imperio-digital-studio.github.io/orcamento-rapido/
 2. Baixe o APK mais recente (compilado no GitHub Actions a partir deste código)
 3. Instale no Android (o celular pode pedir permissão para instalar de fora da Play Store)
 

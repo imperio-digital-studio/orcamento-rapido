@@ -1,7 +1,7 @@
 import 'package:core_theme/core_theme.dart';
 import 'package:flutter/material.dart';
 
-/// Small tinted pill for a status word ("Paid", "Overdue").
+/// Small tinted pill for a status word ("Paga", "Vencida").
 final class StatusPill extends StatelessWidget {
   const StatusPill({
     required this.label,

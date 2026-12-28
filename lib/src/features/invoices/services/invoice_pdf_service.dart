@@ -51,7 +51,7 @@ abstract final class InvoicePdfService {
     );
 
     final doc = pw.Document(
-      title: 'Invoice ${request.invoice.number}',
+      title: 'Cobrança ${request.invoice.number}',
       producer: 'Orçamento Rápido',
     );
 

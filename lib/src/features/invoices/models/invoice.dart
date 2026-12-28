@@ -10,6 +10,13 @@ enum InvoiceStatus {
   sent,
   paid;
 
+  /// Rótulo em português para telas, PDF e CSV (o nome do enum é a chave salva).
+  String get label => switch (this) {
+    InvoiceStatus.draft => 'Rascunho',
+    InvoiceStatus.sent => 'Enviada',
+    InvoiceStatus.paid => 'Paga',
+  };
+
   static InvoiceStatus fromName(String name) => InvoiceStatus.values.firstWhere(
     (s) => s.name == name,
     orElse: () => InvoiceStatus.draft,

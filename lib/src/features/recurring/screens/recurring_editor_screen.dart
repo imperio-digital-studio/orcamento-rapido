@@ -17,7 +17,7 @@ import 'package:uuid/uuid.dart';
 
 /// Create or edit a recurring schedule. Pass [templateId] to edit, or
 /// [fromInvoiceId] to pre-fill everything from an existing invoice
-/// ("Make recurring").
+/// ("Tornar recorrente").
 final class RecurringEditorScreen extends ConsumerStatefulWidget {
   const RecurringEditorScreen({this.templateId, this.fromInvoiceId, super.key});
 
@@ -182,9 +182,9 @@ final class _RecurringEditorScreenState
   Future<void> _save() async {
     setState(() {
       _validationError = _clientId == null
-          ? 'Select a client before saving.'
+          ? 'Selecione um cliente antes de salvar.'
           : _items.isEmpty
-          ? 'Add at least one line item.'
+          ? 'Adicione pelo menos um item.'
           : null;
     });
     if (_validationError != null) return;
@@ -250,7 +250,7 @@ final class _RecurringEditorScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isNew ? 'New Recurring Invoice' : 'Edit Recurring'),
+        title: Text(isNew ? 'Nova cobrança recorrente' : 'Editar recorrente'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(
@@ -264,13 +264,13 @@ final class _RecurringEditorScreenState
             onChanged: (id) => setState(() => _clientId = id),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('Schedule', style: Theme.of(context).textTheme.titleLarge),
+          Text('Recorrência', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: AppSpacing.md),
           AppSegmentedControl<RecurrenceFrequency>(
             key: const Key('recurring-frequency'),
             segments: const [
-              AppSegment(value: RecurrenceFrequency.weekly, label: 'Weekly'),
-              AppSegment(value: RecurrenceFrequency.monthly, label: 'Monthly'),
+              AppSegment(value: RecurrenceFrequency.weekly, label: 'Semanal'),
+              AppSegment(value: RecurrenceFrequency.monthly, label: 'Mensal'),
             ],
             selected: _frequency,
             onChanged: (frequency) => setState(() => _frequency = frequency),
@@ -282,7 +282,7 @@ final class _RecurringEditorScreenState
                 Expanded(
                   child: VaultTextField(
                     key: const Key('recurring-day'),
-                    label: 'Day of month (1–31)',
+                    label: 'Dia do mês (1–31)',
                     controller: _dayOfMonth,
                     hint: '1',
                     keyboardType: TextInputType.number,
@@ -292,7 +292,7 @@ final class _RecurringEditorScreenState
                 Expanded(
                   child: VaultTextField(
                     key: const Key('recurring-interval'),
-                    label: 'Every N months',
+                    label: 'A cada N meses',
                     controller: _intervalMonths,
                     hint: '1',
                     keyboardType: TextInputType.number,
@@ -302,8 +302,8 @@ final class _RecurringEditorScreenState
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Days past a month\'s end clamp to its last day '
-              '(31st → Feb 28).',
+              'Dias depois do fim do mês caem no último dia '
+              '(dia 31 → 28 de fev).',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -312,7 +312,7 @@ final class _RecurringEditorScreenState
             children: [
               Expanded(
                 child: DateField(
-                  label: 'Start date',
+                  label: 'Data de início',
                   value: Formats.date(_startDate),
                   onTap: _pickStartDate,
                 ),
@@ -323,16 +323,16 @@ final class _RecurringEditorScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     DateField(
-                      label: 'End date (optional)',
+                      label: 'Data de término (opcional)',
                       value: _endDate == null
-                          ? 'Never'
+                          ? 'Nunca'
                           : Formats.date(_endDate!),
                       onTap: _pickEndDate,
                     ),
                     if (_endDate != null)
                       TextButton(
                         onPressed: () => setState(() => _endDate = null),
-                        child: const Text('Clear end date'),
+                        child: const Text('Limpar data de término'),
                       ),
                   ],
                 ),
@@ -342,7 +342,7 @@ final class _RecurringEditorScreenState
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
             key: const Key('recurring-due-days'),
-            label: 'Due in (days after issue)',
+            label: 'Vencimento (dias após emitir)',
             controller: _dueInDays,
             hint: '14',
             keyboardType: TextInputType.number,
@@ -351,9 +351,9 @@ final class _RecurringEditorScreenState
           SwitchListTile(
             key: const Key('recurring-active'),
             contentPadding: EdgeInsets.zero,
-            title: const Text('Active'),
+            title: const Text('Ativa'),
             subtitle: const Text(
-              'Paused schedules generate nothing until resumed.',
+              'Recorrência pausada não gera nada até retomar.',
             ),
             value: _active,
             onChanged: (value) => setState(() => _active = value),
@@ -385,9 +385,9 @@ final class _RecurringEditorScreenState
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Notes on generated invoices',
+            label: 'Observações nas cobranças geradas',
             controller: _notes,
-            hint: 'e.g. Monthly retainer as agreed.',
+            hint: 'ex.: Mensalidade conforme combinado.',
           ),
           if (_validationError != null) ...[
             const SizedBox(height: AppSpacing.md),
@@ -399,7 +399,7 @@ final class _RecurringEditorScreenState
           const SizedBox(height: AppSpacing.lg),
           VaultButton(
             key: const Key('save-recurring'),
-            label: 'Save Schedule',
+            label: 'Salvar recorrência',
             onPressed: _save,
           ),
           const SizedBox(height: AppSpacing.xl),

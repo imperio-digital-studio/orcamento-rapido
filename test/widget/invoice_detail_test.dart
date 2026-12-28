@@ -85,24 +85,24 @@ void main() {
     await pumpDetail(tester, 'inv-1');
 
     // Status chip shows the partial state.
-    expect(find.text('Partial'), findsOneWidget);
+    expect(find.text('Parcial'), findsOneWidget);
     // Partially-paid banner with exact amounts.
     expect(
       find.textContaining(
-        r'Partially paid — $25.00 of $100.00 received, $75.00 due',
+        r'Parcialmente paga — $25.00 de $100.00 recebidos, faltam $75.00',
       ),
       findsOneWidget,
     );
     // Items card shows total / paid / balance rows.
-    expect(find.text('Balance due'), findsOneWidget);
+    expect(find.text('Saldo a receber'), findsOneWidget);
     expect(find.text(r'-$25.00'), findsOneWidget);
     // Payment history row.
-    expect(find.text('Payments'), findsOneWidget);
-    expect(find.text('Cash'), findsOneWidget);
+    expect(find.text('Pagamentos'), findsOneWidget);
+    expect(find.text('Dinheiro'), findsOneWidget);
     // Timeline events.
-    expect(find.text('Invoice created'), findsOneWidget);
-    expect(find.text('Sent to client'), findsOneWidget);
-    expect(find.text('Payment received'), findsOneWidget);
+    expect(find.text('Cobrança criada'), findsOneWidget);
+    expect(find.text('Enviada ao cliente'), findsOneWidget);
+    expect(find.text('Pagamento recebido'), findsOneWidget);
   });
 
   testWidgets('recording the remaining balance marks the invoice paid', (
@@ -125,7 +125,7 @@ void main() {
     await pumpDetail(tester, 'inv-1');
 
     // Open the record-payment sheet from the quick action.
-    await tester.tap(find.text('Payment'));
+    await tester.tap(find.text('Pagamento'));
     await tester.pumpAndSettle();
 
     // Amount is prefilled with the open balance ($60.00) — just submit.
@@ -133,9 +133,9 @@ void main() {
     await tester.tap(find.byKey(const Key('payment-submit')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Paid'), findsWidgets);
-    expect(find.text('Paid in full'), findsOneWidget);
-    expect(find.textContaining('fully paid'), findsOneWidget);
+    expect(find.text('Paga'), findsWidgets);
+    expect(find.text('Paga por completo'), findsOneWidget);
+    expect(find.textContaining('paga por completo'), findsOneWidget);
   });
 
   testWidgets('overpayment is rejected with a friendly error', (tester) async {
@@ -154,7 +154,7 @@ void main() {
     );
     await pumpDetail(tester, 'inv-1');
 
-    await tester.tap(find.text('Payment'));
+    await tester.tap(find.text('Pagamento'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byKey(const Key('payment-amount')), '100.01');
@@ -162,7 +162,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining('more than the'),
+      find.textContaining('mais do que os'),
       findsOneWidget,
       reason: 'overpayment must be blocked in the sheet',
     );

@@ -24,19 +24,19 @@ List<InvoiceEvent> buildInvoiceEvents(Invoice invoice) {
   final events = <InvoiceEvent>[
     InvoiceEvent(
       date: invoice.createdAt,
-      label: 'Invoice created',
+      label: 'Cobrança criada',
       icon: Icons.note_add_outlined,
     ),
     if (invoice.sentAt != null)
       InvoiceEvent(
         date: invoice.sentAt!,
-        label: 'Sent to client',
+        label: 'Enviada ao cliente',
         icon: Icons.send_outlined,
       ),
     for (final payment in invoice.payments)
       InvoiceEvent(
         date: payment.date,
-        label: 'Payment received',
+        label: 'Pagamento recebido',
         detail:
             '${payment.amount(invoice.currency).format()}'
             ' · ${payment.method.label}',
@@ -45,7 +45,7 @@ List<InvoiceEvent> buildInvoiceEvents(Invoice invoice) {
     if (invoice.paidAt != null)
       InvoiceEvent(
         date: invoice.paidAt!,
-        label: 'Paid in full',
+        label: 'Paga por completo',
         icon: Icons.check_circle_outline,
       ),
   ]..sort((a, b) => a.date.compareTo(b.date));

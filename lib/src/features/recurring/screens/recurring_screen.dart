@@ -20,7 +20,7 @@ final class RecurringScreen extends ConsumerWidget {
     final asyncData = ref.watch(appDataProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Recurring invoices')),
+      appBar: AppBar(title: const Text('Cobranças recorrentes')),
       floatingActionButton: FloatingActionButton(
         key: const Key('new-recurring'),
         onPressed: () => context.go('/invoices/recurring/new'),
@@ -35,11 +35,11 @@ final class RecurringScreen extends ConsumerWidget {
           if (templates.isEmpty) {
             return const AppEmptyState(
               icon: Icons.autorenew,
-              title: 'No recurring schedules',
+              title: 'Nenhuma recorrência',
               message:
-                  'Open an invoice and choose "Make recurring", or tap + to '
-                  'build one from scratch. Due invoices are generated '
-                  'automatically when you open the app.',
+                  'Abra uma cobrança e escolha "Tornar recorrente", ou toque em + para '
+                  'criar do zero. As cobranças vencidas são geradas '
+                  'automaticamente ao abrir o app.',
             );
           }
 
@@ -57,7 +57,7 @@ final class RecurringScreen extends ConsumerWidget {
                     _TemplateTile(
                       template: template,
                       clientName:
-                          data.clientById(template.clientId)?.name ?? 'Unknown',
+                          data.clientById(template.clientId)?.name ?? 'Desconhecido',
                     ),
                 ],
               ),
@@ -90,10 +90,10 @@ final class _TemplateTile extends ConsumerWidget {
     final ended = end != null && template.nextRunDate.isAfter(end);
     final c = SuiteColors.of(context);
     final statusLine = !template.active
-        ? 'Paused'
+        ? 'Pausada'
         : ended
-        ? 'Ended ${Formats.dateShort(end)}'
-        : 'Next ${Formats.dateShort(template.nextRunDate)}';
+        ? 'Encerrada em ${Formats.dateShort(end)}'
+        : 'Próxima em ${Formats.dateShort(template.nextRunDate)}';
 
     // Pause/resume lives in the menu so the row keeps room for the client,
     // schedule, amount and next run without truncating.
@@ -142,17 +142,17 @@ final class _TemplateTile extends ConsumerWidget {
                   final messenger = ScaffoldMessenger.of(context);
                   await notifier.deleteRecurringTemplate(template.id);
                   messenger.showSnackBar(
-                    const SnackBar(content: Text('Recurring schedule deleted')),
+                    const SnackBar(content: Text('Recorrência excluída')),
                   );
               }
             },
             itemBuilder: (context) => [
               PopupMenuItem(
                 value: 'toggle',
-                child: Text(template.active ? 'Pause' : 'Resume'),
+                child: Text(template.active ? 'Pausar' : 'Retomar'),
               ),
-              const PopupMenuItem(value: 'edit', child: Text('Edit')),
-              const PopupMenuItem(value: 'delete', child: Text('Delete')),
+              const PopupMenuItem(value: 'edit', child: Text('Editar')),
+              const PopupMenuItem(value: 'delete', child: Text('Excluir')),
             ],
           ),
         ],

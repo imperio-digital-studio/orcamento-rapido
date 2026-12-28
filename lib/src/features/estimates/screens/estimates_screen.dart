@@ -29,7 +29,7 @@ final class _EstimatesScreenState extends ConsumerState<EstimatesScreen> {
     final asyncData = ref.watch(appDataProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Estimates')),
+      appBar: AppBar(title: const Text('Orçamentos')),
       floatingActionButton: FloatingActionButton(
         key: const Key('new-estimate'),
         onPressed: () => context.go('/invoices/estimates/new'),
@@ -66,12 +66,11 @@ final class _EstimatesScreenState extends ConsumerState<EstimatesScreen> {
                     ? AppEmptyState(
                         icon: Icons.request_quote_outlined,
                         title: data.estimates.isEmpty
-                            ? 'No estimates yet'
-                            : 'No ${_filterLabel(_filter).toLowerCase()} '
-                                  'estimates',
+                            ? 'Nenhum orçamento ainda'
+                            : 'Nenhum orçamento ${_filterLabel(_filter).toLowerCase()}',
                         message: data.estimates.isEmpty
-                            ? 'Tap + to quote your next project. Accepted '
-                                  'estimates convert to invoices in one tap.'
+                            ? 'Toque em + para orçar o próximo serviço. Orçamento aceito '
+                                  'vira cobrança com um toque.'
                             : null,
                       )
                     : ListView(
@@ -92,7 +91,7 @@ final class _EstimatesScreenState extends ConsumerState<EstimatesScreen> {
                                       data
                                           .clientById(estimate.clientId)
                                           ?.name ??
-                                      'Unknown',
+                                      'Desconhecido',
                                   onTap: () => context.go(
                                     '/invoices/estimates/${estimate.id}',
                                   ),
@@ -110,11 +109,11 @@ final class _EstimatesScreenState extends ConsumerState<EstimatesScreen> {
   }
 
   String _filterLabel(_EstimateFilter filter) => switch (filter) {
-    _EstimateFilter.all => 'All',
-    _EstimateFilter.draft => 'Draft',
-    _EstimateFilter.sent => 'Sent',
-    _EstimateFilter.accepted => 'Accepted',
-    _EstimateFilter.declined => 'Declined',
-    _EstimateFilter.expired => 'Expired',
+    _EstimateFilter.all => 'Todos',
+    _EstimateFilter.draft => 'Rascunho',
+    _EstimateFilter.sent => 'Enviado',
+    _EstimateFilter.accepted => 'Aceito',
+    _EstimateFilter.declined => 'Recusado',
+    _EstimateFilter.expired => 'Expirado',
   };
 }

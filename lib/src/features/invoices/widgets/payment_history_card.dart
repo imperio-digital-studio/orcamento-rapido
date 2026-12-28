@@ -21,20 +21,20 @@ final class PaymentHistoryCard extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remove payment?'),
+        title: const Text('Remover pagamento?'),
         content: Text(
-          'Remove the ${payment.amount(invoice.currency).format()} payment '
-          'from ${Formats.date(payment.date)}? The balance due will go '
-          'back up.',
+          'Remover o pagamento de ${payment.amount(invoice.currency).format()} '
+          'de ${Formats.date(payment.date)}? O saldo a receber vai '
+          'voltar a subir.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Remove'),
+            child: const Text('Remover'),
           ),
         ],
       ),

@@ -64,7 +64,7 @@ void main() {
     // No client selected yet.
     await tester.tap(find.byKey(const Key('save-invoice')));
     await tester.pumpAndSettle();
-    expect(find.text('Select a client before saving.'), findsOneWidget);
+    expect(find.text('Selecione um cliente antes de salvar.'), findsOneWidget);
 
     // Select the client, still no line items.
     await tester.tap(find.byKey(const Key('client-dropdown')));
@@ -74,7 +74,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('save-invoice')));
     await tester.pumpAndSettle();
-    expect(find.text('Add at least one line item.'), findsOneWidget);
+    expect(find.text('Adicione pelo menos um item.'), findsOneWidget);
   });
 
   testWidgets('line item sheet validates its fields', (tester) async {
@@ -95,9 +95,9 @@ void main() {
     await tester.tap(find.byKey(const Key('item-submit')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Description is required'), findsOneWidget);
-    expect(find.text('Enter a quantity like 1 or 1.5'), findsOneWidget);
-    expect(find.text('Enter a valid price'), findsOneWidget);
+    expect(find.text('Informe a descrição'), findsOneWidget);
+    expect(find.text('Informe uma quantidade como 1 ou 1,5'), findsOneWidget);
+    expect(find.text('Informe um preço válido'), findsOneWidget);
   });
 
   testWidgets('a complete invoice saves, gets a number, and navigates', (

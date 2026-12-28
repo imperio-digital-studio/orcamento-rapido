@@ -7,7 +7,7 @@ import 'package:orcamento_rapido/src/features/invoices/services/csv_export_servi
 /// amounts, separate currency column, RFC 4180 escaping.
 abstract final class ExpenseCsvService {
   static const String header =
-      'Date,Category,Description,Client,Currency,Amount,Note';
+      'Data,Categoria,Descrição,Cliente,Moeda,Valor,Observação';
 
   static String buildCsv({
     required List<Expense> expenses,
@@ -20,7 +20,7 @@ abstract final class ExpenseCsvService {
       final clientId = expense.clientId;
       final clientName = clientId == null
           ? ''
-          : data.clientById(clientId)?.name ?? 'Unknown';
+          : data.clientById(clientId)?.name ?? 'Desconhecido';
       rows.add(
         [
           _isoDate(expense.date),

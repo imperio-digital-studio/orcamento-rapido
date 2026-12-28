@@ -34,8 +34,8 @@ final class EstimateDetailScreen extends ConsumerWidget {
           return const Scaffold(
             body: AppEmptyState(
               icon: Icons.request_quote_outlined,
-              title: 'Estimate not found',
-              message: 'This estimate no longer exists.',
+              title: 'Orçamento não encontrado',
+              message: 'Este orçamento não existe mais.',
             ),
           );
         }
@@ -70,9 +70,9 @@ final class _DetailBody extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Draft invoice ${invoice.number} created'),
+        content: Text('Rascunho da cobrança ${invoice.number} criado'),
         action: SnackBarAction(
-          label: 'Open',
+          label: 'Abrir',
           onPressed: () => context.go('/invoices/${invoice.id}'),
         ),
       ),
@@ -86,23 +86,23 @@ final class _DetailBody extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('Duplicated as ${copy.number}')));
+    ).showSnackBar(SnackBar(content: Text('Duplicado como ${copy.number}')));
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete estimate?'),
-        content: Text('${estimate.number} will be permanently deleted.'),
+        title: const Text('Excluir orçamento?'),
+        content: Text('${estimate.number} será excluído para sempre.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -126,13 +126,13 @@ final class _DetailBody extends ConsumerWidget {
         title: Text(estimate.number),
         actions: [
           IconButton(
-            tooltip: 'Edit',
+            tooltip: 'Editar',
             icon: const Icon(Icons.edit_outlined),
             onPressed: () =>
                 context.go('/invoices/estimates/${estimate.id}/edit'),
           ),
           IconButton(
-            tooltip: 'Delete',
+            tooltip: 'Excluir',
             icon: const Icon(Icons.delete_outline),
             onPressed: () => _delete(context, ref),
           ),
@@ -148,7 +148,7 @@ final class _DetailBody extends ConsumerWidget {
         children: [
           HeroMetricCard(
             label: client == null
-                ? 'Unknown client'
+                ? 'Cliente desconhecido'
                 : client.company.isEmpty
                 ? client.name
                 : '${client.name} — ${client.company}',
@@ -157,7 +157,7 @@ final class _DetailBody extends ConsumerWidget {
             delta: estimate.isConverted
                 ? Flexible(
                     child: Text(
-                      'Converted to invoice '
+                      'Virou a cobrança '
                       '${estimate.convertedInvoiceNumber ?? ''}',
                       style: AppTextStyles.bodySmall.copyWith(
                         color: SuiteColors.of(context).textSecondary,
@@ -167,11 +167,11 @@ final class _DetailBody extends ConsumerWidget {
                 : null,
             footer: [
               StatTile(
-                label: 'Issued',
+                label: 'Emitido',
                 value: Formats.date(estimate.issueDate),
               ),
               StatTile(
-                label: 'Valid until',
+                label: 'Válido até',
                 value: Formats.date(estimate.validUntil),
               ),
             ],
@@ -181,20 +181,20 @@ final class _DetailBody extends ConsumerWidget {
             children: [
               QuickAction(
                 icon: Icons.ios_share,
-                label: 'Share PDF',
+                label: 'Compartilhar PDF',
                 onTap: () => _sharePdf(context),
               ),
               const SizedBox(width: AppSpacing.smd),
               QuickAction(
                 icon: Icons.copy_outlined,
-                label: 'Duplicate',
+                label: 'Duplicar',
                 onTap: () => _duplicate(context, ref),
               ),
               if (isOpen && !estimate.isConverted) ...[
                 const SizedBox(width: AppSpacing.smd),
                 QuickAction(
                   icon: Icons.receipt_long_outlined,
-                  label: 'To invoice',
+                  label: 'Virar cobrança',
                   onTap: () => _convert(context, ref),
                 ),
               ],
@@ -203,7 +203,7 @@ final class _DetailBody extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           if (estimate.status == EstimateStatus.draft)
             VaultButton(
-              label: 'Mark as Sent',
+              label: 'Marcar como enviado',
               onPressed: () =>
                   notifier.setEstimateStatus(estimate.id, EstimateStatus.sent),
             ),
@@ -213,7 +213,7 @@ final class _DetailBody extends ConsumerWidget {
                 Expanded(
                   child: VaultButton(
                     key: const Key('accept-estimate'),
-                    label: 'Accept',
+                    label: 'Aceitar',
                     onPressed: () => notifier.setEstimateStatus(
                       estimate.id,
                       EstimateStatus.accepted,
@@ -224,7 +224,7 @@ final class _DetailBody extends ConsumerWidget {
                 Expanded(
                   child: VaultButton(
                     key: const Key('decline-estimate'),
-                    label: 'Decline',
+                    label: 'Recusar',
                     variant: VaultButtonVariant.secondary,
                     onPressed: () => notifier.setEstimateStatus(
                       estimate.id,
@@ -236,10 +236,10 @@ final class _DetailBody extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'Items'),
+          const SectionHeader(title: 'Itens'),
           InvoiceItemsCard(invoice: EstimateMath.shadowInvoice(estimate)),
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'PDF template'),
+          const SectionHeader(title: 'Modelo do PDF'),
           TemplatePicker(
             selected: estimate.template,
             onChanged: (template) =>
@@ -247,7 +247,7 @@ final class _DetailBody extends ConsumerWidget {
           ),
           if (estimate.notes.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.lg),
-            const SectionHeader(title: 'Notes'),
+            const SectionHeader(title: 'Observações'),
             VaultCard(child: Text(estimate.notes)),
           ],
           const SizedBox(height: AppSpacing.xl),

@@ -20,10 +20,10 @@ final class RecurringRunResult {
   int get generatedCount => newInvoices.length;
   bool get hasChanges => newInvoices.isNotEmpty;
 
-  /// Snackbar copy, e.g. "2 invoices generated from recurring schedules".
+  /// Snackbar copy, e.g. "2 cobranças geradas das recorrências".
   String get summary => generatedCount == 1
-      ? '1 invoice generated from recurring schedules'
-      : '$generatedCount invoices generated from recurring schedules';
+      ? '1 cobrança gerada das recorrências'
+      : '$generatedCount cobranças geradas das recorrências';
 }
 
 /// Pure date math + invoice generation for recurring templates. Runs on

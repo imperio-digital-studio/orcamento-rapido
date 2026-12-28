@@ -82,13 +82,13 @@ final class _LineItemFormState extends State<_LineItemForm> {
 
     setState(() {
       _descriptionError = description.isEmpty
-          ? 'Description is required'
+          ? 'Informe a descrição'
           : null;
       _quantityError = (quantityMilli == null || quantityMilli == 0)
-          ? 'Enter a quantity like 1 or 1.5'
+          ? 'Informe uma quantidade como 1 ou 1,5'
           : null;
       _priceError = (price == null || price.isNegative)
-          ? 'Enter a valid price'
+          ? 'Informe um preço válido'
           : null;
     });
 
@@ -117,15 +117,15 @@ final class _LineItemFormState extends State<_LineItemForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.existing == null ? 'Add item' : 'Edit item',
+            widget.existing == null ? 'Adicionar item' : 'Editar item',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
             key: const Key('item-description'),
-            label: 'Description',
+            label: 'Descrição',
             controller: _description,
-            hint: 'e.g. UI design — homepage',
+            hint: 'ex.: Instalação de ar-condicionado',
             errorText: _descriptionError,
             autofocus: widget.existing == null,
           ),
@@ -136,7 +136,7 @@ final class _LineItemFormState extends State<_LineItemForm> {
               Expanded(
                 child: VaultTextField(
                   key: const Key('item-quantity'),
-                  label: 'Quantity',
+                  label: 'Quantidade',
                   controller: _quantity,
                   hint: '1.5',
                   errorText: _quantityError,
@@ -149,7 +149,7 @@ final class _LineItemFormState extends State<_LineItemForm> {
               Expanded(
                 child: VaultTextField(
                   key: const Key('item-price'),
-                  label: 'Unit price (${widget.currency})',
+                  label: 'Preço unitário (${widget.currency})',
                   controller: _price,
                   hint: '100.00',
                   errorText: _priceError,
@@ -164,7 +164,7 @@ final class _LineItemFormState extends State<_LineItemForm> {
           const SizedBox(height: AppSpacing.lg),
           VaultButton(
             key: const Key('item-submit'),
-            label: widget.existing == null ? 'Add Item' : 'Save Item',
+            label: widget.existing == null ? 'Adicionar item' : 'Salvar item',
             onPressed: _submit,
           ),
           const SizedBox(height: AppSpacing.sm),

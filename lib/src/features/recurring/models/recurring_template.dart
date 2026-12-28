@@ -107,16 +107,16 @@ final class RecurringTemplate {
   final DateTime nextRunDate;
   final DateTime createdAt;
 
-  /// Human-readable schedule, e.g. "Monthly on day 15" or "Every 3 months".
+  /// Human-readable schedule, e.g. "Mensal, dia 15" or "A cada 3 meses".
   String describeSchedule() {
     switch (frequency) {
       case RecurrenceFrequency.weekly:
-        return 'Weekly';
+        return 'Semanal';
       case RecurrenceFrequency.monthly:
         final every = intervalMonths <= 1
-            ? 'Monthly'
-            : 'Every $intervalMonths months';
-        return '$every on day $dayOfMonth';
+            ? 'Mensal'
+            : 'A cada $intervalMonths meses';
+        return '$every, dia $dayOfMonth';
     }
   }
 

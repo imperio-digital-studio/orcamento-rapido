@@ -31,7 +31,7 @@ final class InvoiceHeaderCard extends StatelessWidget {
     final balance = PaymentMath.balanceDue(invoice, totals: totals);
     final partial = PaymentMath.isPartiallyPaid(invoice);
     final who = client == null
-        ? 'Unknown client'
+        ? 'Cliente desconhecido'
         : client!.company.isEmpty
         ? client!.name
         : '${client!.name} — ${client!.company}';
@@ -43,15 +43,15 @@ final class InvoiceHeaderCard extends StatelessWidget {
       delta: partial
           ? Flexible(
               child: Text(
-                'Partially paid — ${paid.format()} of ${totals.total.format()} '
-                'received, ${balance.format()} due',
+                'Parcialmente paga — ${paid.format()} de ${totals.total.format()} '
+                'recebidos, faltam ${balance.format()}',
                 style: AppTextStyles.bodySmall.copyWith(color: c.warning),
               ),
             )
           : null,
       footer: [
-        StatTile(label: 'Issued', value: Formats.date(invoice.issueDate)),
-        StatTile(label: 'Due', value: Formats.date(invoice.dueDate)),
+        StatTile(label: 'Emitida', value: Formats.date(invoice.issueDate)),
+        StatTile(label: 'Vencimento', value: Formats.date(invoice.dueDate)),
       ],
     );
   }
@@ -206,18 +206,18 @@ final class InvoiceItemsCard extends StatelessWidget {
           const Divider(height: 24),
           row('Subtotal', totals.subtotal.format()),
           if (!totals.discount.isZero)
-            row('Discount', '-${totals.discount.format()}'),
+            row('Desconto', '-${totals.discount.format()}'),
           if (invoice.taxRateBp != 0)
             row(
-              'Tax (${formatBasisPoints(invoice.taxRateBp)}%)',
+              'Imposto (${formatBasisPoints(invoice.taxRateBp)}%)',
               totals.tax.format(),
             ),
           if (paid.isZero)
             row('Total', totals.total.format(), bold: true)
           else ...[
             row('Total', totals.total.format()),
-            row('Paid', '-${paid.format()}', color: c.positive),
-            row('Balance due', balance.format(), bold: true),
+            row('Paga', '-${paid.format()}', color: c.positive),
+            row('Saldo a receber', balance.format(), bold: true),
           ],
         ],
       ),

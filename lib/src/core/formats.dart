@@ -1,17 +1,38 @@
-import 'package:intl/intl.dart';
-
-/// Shared date formatting helpers.
+/// Formatação de datas em português (pt-BR), sem depender de locale do
+/// pacote intl: nomes de mês e dia da semana ficam aqui.
 abstract final class Formats {
-  static final DateFormat _date = DateFormat.yMMMd();
-  static final DateFormat _dateShort = DateFormat.MMMd();
-  static final DateFormat _month = DateFormat.MMM();
+  static const List<String> _mesesCurtos = [
+    'jan', 'fev', 'mar', 'abr', 'mai', 'jun',
+    'jul', 'ago', 'set', 'out', 'nov', 'dez',
+  ];
 
-  /// e.g. `Jul 3, 2026`
-  static String date(DateTime value) => _date.format(value);
+  static const List<String> _meses = [
+    'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+    'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+  ];
 
-  /// e.g. `Jul 3`
-  static String dateShort(DateTime value) => _dateShort.format(value);
+  static const List<String> _diasSemana = [
+    'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira',
+    'sexta-feira', 'sábado', 'domingo',
+  ];
 
-  /// e.g. `Jul`
-  static String monthShort(DateTime value) => _month.format(value);
+  /// Ex.: `3 jul 2026`
+  static String date(DateTime value) =>
+      '${value.day} ${_mesesCurtos[value.month - 1]} ${value.year}';
+
+  /// Ex.: `3 jul`
+  static String dateShort(DateTime value) =>
+      '${value.day} ${_mesesCurtos[value.month - 1]}';
+
+  /// Ex.: `jul`
+  static String monthShort(DateTime value) => _mesesCurtos[value.month - 1];
+
+  /// Ex.: `julho de 2026`
+  static String monthYear(DateTime value) =>
+      '${_meses[value.month - 1]} de ${value.year}';
+
+  /// Ex.: `domingo, 27 de dezembro`
+  static String weekdayDate(DateTime value) =>
+      '${_diasSemana[value.weekday - 1]}, ${value.day} de '
+      '${_meses[value.month - 1]}';
 }

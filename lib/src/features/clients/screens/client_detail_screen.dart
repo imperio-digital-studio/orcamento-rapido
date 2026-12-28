@@ -33,8 +33,8 @@ final class ClientDetailScreen extends ConsumerWidget {
           return const Scaffold(
             body: AppEmptyState(
               icon: Icons.person_off_outlined,
-              title: 'Client not found',
-              message: 'This client no longer exists.',
+              title: 'Cliente não encontrado',
+              message: 'Este cliente não existe mais.',
             ),
           );
         }
@@ -55,21 +55,21 @@ final class _DetailBody extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete client?'),
+        title: const Text('Excluir cliente?'),
         content: Text(
           invoiceCount == 0
-              ? 'This will remove ${client.name}.'
-              : 'This will remove ${client.name} and their $invoiceCount '
-                    'invoice(s). This cannot be undone.',
+              ? 'Isso vai remover ${client.name}.'
+              : 'Isso vai remover ${client.name} e as $invoiceCount '
+                    'cobrança(s) dele. Não dá para desfazer.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: const Text('Excluir'),
           ),
         ],
       ),
@@ -130,17 +130,17 @@ final class _DetailBody extends ConsumerWidget {
         actions: [
           if (invoices.isNotEmpty)
             IconButton(
-              tooltip: 'Share statement',
+              tooltip: 'Compartilhar extrato',
               icon: const Icon(Icons.summarize_outlined),
               onPressed: () => _shareStatement(context),
             ),
           IconButton(
-            tooltip: 'Edit',
+            tooltip: 'Editar',
             icon: const Icon(Icons.edit_outlined),
             onPressed: () => context.go('/clients/${client.id}/edit'),
           ),
           IconButton(
-            tooltip: 'Delete',
+            tooltip: 'Excluir',
             icon: const Icon(Icons.delete_outline),
             onPressed: () => _confirmDelete(context, ref),
           ),
@@ -149,7 +149,7 @@ final class _DetailBody extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.go('/invoices/new?clientId=${client.id}'),
         icon: const Icon(Icons.add),
-        label: const Text('Invoice'),
+        label: const Text('Cobrança'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
@@ -176,7 +176,7 @@ final class _DetailBody extends ConsumerWidget {
                     client.address.isEmpty &&
                     client.notes.isEmpty)
                   Text(
-                    'No details yet.',
+                    'Sem detalhes ainda.',
                     style: AppTextStyles.bodySmall.copyWith(
                       color: c.textSecondary,
                     ),
@@ -189,24 +189,24 @@ final class _DetailBody extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: MetricCard(label: 'Total billed', value: figure(billed)),
+                child: MetricCard(label: 'Total cobrado', value: figure(billed)),
               ),
               const SizedBox(width: AppSpacing.smd),
               Expanded(
                 child: MetricCard(
-                  label: 'Outstanding',
+                  label: 'A receber',
                   value: figure(outstanding),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'Invoices'),
+          const SectionHeader(title: 'Cobranças'),
           if (invoices.isEmpty)
             const AppEmptyState(
               icon: Icons.receipt_long_outlined,
-              title: 'No invoices yet',
-              message: 'No invoices for this client yet.',
+              title: 'Nenhuma cobrança ainda',
+              message: 'Nenhuma cobrança para este cliente ainda.',
               compact: true,
             )
           else

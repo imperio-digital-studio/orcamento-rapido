@@ -51,23 +51,23 @@ final class _InvoicesScreenState extends ConsumerState<InvoicesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Invoices'),
+        title: const Text('Cobranças'),
         actions: [
           IconButton(
             key: const Key('open-estimates'),
-            tooltip: 'Estimates',
+            tooltip: 'Orçamentos',
             icon: const Icon(Icons.request_quote_outlined),
             onPressed: () => context.go('/invoices/estimates'),
           ),
           IconButton(
             key: const Key('open-recurring'),
-            tooltip: 'Recurring invoices',
+            tooltip: 'Cobranças recorrentes',
             icon: const Icon(Icons.autorenew),
             onPressed: () => context.go('/invoices/recurring'),
           ),
           if (hasInvoices)
             IconButton(
-              tooltip: 'Export CSV',
+              tooltip: 'Exportar CSV',
               icon: const Icon(Icons.file_upload_outlined),
               onPressed: _exportCsv,
             ),
@@ -113,7 +113,7 @@ final class _InvoicesScreenState extends ConsumerState<InvoicesScreen> {
                     0,
                   ),
                   child: AppSearchField(
-                    hint: 'Search invoice # or client',
+                    hint: 'Buscar nº da cobrança ou cliente',
                     onChanged: (v) => setState(() => _search = v),
                   ),
                 ),
@@ -129,15 +129,14 @@ final class _InvoicesScreenState extends ConsumerState<InvoicesScreen> {
                     ? AppEmptyState(
                         icon: Icons.receipt_long_outlined,
                         title: data.invoices.isEmpty
-                            ? 'No invoices yet'
+                            ? 'Nenhuma cobrança ainda'
                             : q.isNotEmpty
-                            ? 'No matches'
-                            : 'No ${_filterLabel(_filter).toLowerCase()} '
-                                  'invoices',
+                            ? 'Nada encontrado'
+                            : 'Nenhuma cobrança ${_filterLabel(_filter).toLowerCase()}',
                         message: data.invoices.isEmpty
-                            ? 'Tap + to create your first invoice.'
+                            ? 'Toque em + para criar sua primeira cobrança.'
                             : q.isNotEmpty
-                            ? 'No invoices match "$_search".'
+                            ? 'Nenhuma cobrança com "$_search".'
                             : null,
                       )
                     : ListView(
@@ -157,7 +156,7 @@ final class _InvoicesScreenState extends ConsumerState<InvoicesScreen> {
                                   invoice: invoice,
                                   clientName:
                                       data.clientById(invoice.clientId)?.name ??
-                                      'Unknown',
+                                      'Desconhecido',
                                 ),
                             ],
                           ),
@@ -172,11 +171,11 @@ final class _InvoicesScreenState extends ConsumerState<InvoicesScreen> {
   }
 
   String _filterLabel(_InvoiceFilter filter) => switch (filter) {
-    _InvoiceFilter.all => 'All',
-    _InvoiceFilter.draft => 'Draft',
-    _InvoiceFilter.sent => 'Sent',
-    _InvoiceFilter.overdue => 'Overdue',
-    _InvoiceFilter.paid => 'Paid',
+    _InvoiceFilter.all => 'Todas',
+    _InvoiceFilter.draft => 'Rascunho',
+    _InvoiceFilter.sent => 'Enviada',
+    _InvoiceFilter.overdue => 'Vencida',
+    _InvoiceFilter.paid => 'Paga',
   };
 }
 
@@ -212,7 +211,7 @@ final class _DismissibleInvoice extends ConsumerWidget {
             .setInvoiceStatus(invoice.id, InvoiceStatus.paid);
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('${invoice.number} marked as paid')),
+            SnackBar(content: Text('${invoice.number} marcada como paga')),
           );
         }
         return false; // The tile stays; only its status changed.
@@ -230,7 +229,7 @@ final class _DismissibleInvoice extends ConsumerWidget {
                 const Icon(Icons.check_circle, color: AppColors.white),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
-                  'Mark paid',
+                  'Marcar paga',
                   style: AppTextStyles.labelStrong.copyWith(
                     color: AppColors.white,
                   ),
@@ -266,22 +265,22 @@ final class _InvoiceMenu extends ConsumerWidget {
           case 'duplicate':
             final copy = await notifier.duplicateInvoice(invoice.id);
             messenger.showSnackBar(
-              SnackBar(content: Text('Duplicated as ${copy.number}')),
+              SnackBar(content: Text('Duplicada como ${copy.number}')),
             );
           case 'delete':
             await notifier.deleteInvoice(invoice.id);
             messenger.showSnackBar(
-              SnackBar(content: Text('${invoice.number} deleted')),
+              SnackBar(content: Text('${invoice.number} excluída')),
             );
         }
       },
       itemBuilder: (context) => [
         if (invoice.status == InvoiceStatus.draft)
-          const PopupMenuItem(value: 'sent', child: Text('Mark as sent')),
+          const PopupMenuItem(value: 'sent', child: Text('Marcar como enviada')),
         if (invoice.status != InvoiceStatus.paid)
-          const PopupMenuItem(value: 'paid', child: Text('Mark as paid')),
-        const PopupMenuItem(value: 'duplicate', child: Text('Duplicate')),
-        const PopupMenuItem(value: 'delete', child: Text('Delete')),
+          const PopupMenuItem(value: 'paid', child: Text('Marcar como paga')),
+        const PopupMenuItem(value: 'duplicate', child: Text('Duplicar')),
+        const PopupMenuItem(value: 'delete', child: Text('Excluir')),
       ],
     );
   }

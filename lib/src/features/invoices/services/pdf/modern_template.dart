@@ -63,7 +63,7 @@ abstract final class ModernTemplate {
                 children: [
                   pw.Text(
                     ctx.profile.displayName.isEmpty
-                        ? 'Invoice'
+                        ? 'Cobrança'
                         : ctx.profile.displayName,
                     style: style.heavy(size: 15, color: PdfStyle.white),
                   ),
@@ -119,8 +119,8 @@ abstract final class ModernTemplate {
     return pw.Row(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        block('BILLED TO', PdfBlocks.clientLines(ctx)),
-        block('FROM', [
+        block('CLIENTE', PdfBlocks.clientLines(ctx)),
+        block('DE', [
           pw.Text(ctx.profile.displayName, style: style.strong(size: 11)),
           ...PdfBlocks.businessLines(ctx, align: pw.TextAlign.left),
         ]),
@@ -129,7 +129,7 @@ abstract final class ModernTemplate {
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.end,
             children: [
-              pw.Text('ISSUED', style: style.overline(color: PdfStyle.accent)),
+              pw.Text('EMISSÃO', style: style.overline(color: PdfStyle.accent)),
               pw.SizedBox(height: 7),
               pw.Text(
                 Formats.date(ctx.invoice.issueDate),
@@ -189,21 +189,21 @@ abstract final class ModernTemplate {
           repeat: true,
           children: [
             cell(
-              'DESCRIPTION',
+              'DESCRIÇÃO',
               textStyle: style.overline(size: 7.5, color: PdfStyle.accent),
             ),
             cell(
-              'QTY',
-              textStyle: style.overline(size: 7.5, color: PdfStyle.accent),
-              align: pw.TextAlign.right,
-            ),
-            cell(
-              'UNIT PRICE',
+              'QTD.',
               textStyle: style.overline(size: 7.5, color: PdfStyle.accent),
               align: pw.TextAlign.right,
             ),
             cell(
-              'AMOUNT',
+              'PREÇO UNITÁRIO',
+              textStyle: style.overline(size: 7.5, color: PdfStyle.accent),
+              align: pw.TextAlign.right,
+            ),
+            cell(
+              'VALOR',
               textStyle: style.overline(size: 7.5, color: PdfStyle.accent),
               align: pw.TextAlign.right,
             ),

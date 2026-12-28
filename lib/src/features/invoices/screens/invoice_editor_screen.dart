@@ -125,9 +125,9 @@ final class _InvoiceEditorScreenState
   Future<void> _save() async {
     setState(() {
       _validationError = _clientId == null
-          ? 'Select a client before saving.'
+          ? 'Selecione um cliente antes de salvar.'
           : _items.isEmpty
-          ? 'Add at least one line item.'
+          ? 'Adicione pelo menos um item.'
           : null;
     });
     if (_validationError != null) return;
@@ -192,7 +192,7 @@ final class _InvoiceEditorScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isNew ? 'New Invoice' : 'Edit ${_original!.number}'),
+        title: Text(isNew ? 'Nova cobrança' : 'Editar ${_original!.number}'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(
@@ -210,7 +210,7 @@ final class _InvoiceEditorScreenState
             children: [
               Expanded(
                 child: DateField(
-                  label: 'Issue date',
+                  label: 'Data de emissão',
                   value: Formats.date(_issueDate),
                   onTap: () => _pickDate(isIssue: true),
                 ),
@@ -218,7 +218,7 @@ final class _InvoiceEditorScreenState
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: DateField(
-                  label: 'Due date',
+                  label: 'Data de vencimento',
                   value: Formats.date(_dueDate),
                   onTap: () => _pickDate(isIssue: false),
                 ),
@@ -252,9 +252,9 @@ final class _InvoiceEditorScreenState
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Notes / payment terms',
+            label: 'Observações / condições de pagamento',
             controller: _notes,
-            hint: 'e.g. Payment due within 14 days via bank transfer.',
+            hint: 'ex.: Pagamento em até 14 dias via Pix.',
           ),
           const SizedBox(height: AppSpacing.lg),
           TotalsPreview(invoice: _buildPreviewInvoice()),
@@ -268,7 +268,7 @@ final class _InvoiceEditorScreenState
           const SizedBox(height: AppSpacing.md),
           VaultButton(
             key: const Key('save-invoice'),
-            label: 'Save Invoice',
+            label: 'Salvar cobrança',
             onPressed: _save,
           ),
           const SizedBox(height: AppSpacing.xl),

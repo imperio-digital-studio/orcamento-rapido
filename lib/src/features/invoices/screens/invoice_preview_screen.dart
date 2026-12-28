@@ -35,8 +35,8 @@ final class InvoicePreviewScreen extends ConsumerWidget {
           return const Scaffold(
             body: AppEmptyState(
               icon: Icons.receipt_long_outlined,
-              title: 'Invoice not found',
-              message: 'This invoice no longer exists.',
+              title: 'Cobrança não encontrada',
+              message: 'Esta cobrança não existe mais.',
             ),
           );
         }
@@ -85,7 +85,7 @@ final class _DetailBody extends ConsumerWidget {
         invoice: invoice,
         now: DateTime.now(),
       ),
-      subject: 'Payment reminder — ${invoice.number}',
+      subject: 'Lembrete de pagamento — ${invoice.number}',
     );
   }
 
@@ -106,8 +106,8 @@ final class _DetailBody extends ConsumerWidget {
       SnackBar(
         content: Text(
           updated.status == InvoiceStatus.paid
-              ? '${invoice.number} is now fully paid'
-              : 'Payment recorded',
+              ? '${invoice.number} agora está paga por completo'
+              : 'Pagamento registrado',
         ),
       ),
     );
@@ -120,7 +120,7 @@ final class _DetailBody extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('Duplicated as ${copy.number}')));
+    ).showSnackBar(SnackBar(content: Text('Duplicada como ${copy.number}')));
   }
 
   @override
@@ -135,18 +135,18 @@ final class _DetailBody extends ConsumerWidget {
         actions: [
           IconButton(
             key: const Key('make-recurring'),
-            tooltip: 'Make recurring',
+            tooltip: 'Tornar recorrente',
             icon: const Icon(Icons.autorenew),
             onPressed: () =>
                 context.go('/invoices/recurring/new?fromInvoice=${invoice.id}'),
           ),
           IconButton(
-            tooltip: 'Edit',
+            tooltip: 'Editar',
             icon: const Icon(Icons.edit_outlined),
             onPressed: () => context.go('/invoices/${invoice.id}/edit'),
           ),
           IconButton(
-            tooltip: 'Print',
+            tooltip: 'Imprimir',
             icon: const Icon(Icons.print_outlined),
             onPressed: () => _printPdf(context),
           ),
@@ -167,7 +167,7 @@ final class _DetailBody extends ConsumerWidget {
               if (!isPaid) ...[
                 QuickAction(
                   icon: Icons.payments_outlined,
-                  label: 'Payment',
+                  label: 'Pagamento',
                   onTap: () => _recordPayment(context, ref),
                 ),
                 const SizedBox(width: AppSpacing.smd),
@@ -175,20 +175,20 @@ final class _DetailBody extends ConsumerWidget {
               if (invoice.status == InvoiceStatus.sent) ...[
                 QuickAction(
                   icon: Icons.notifications_active_outlined,
-                  label: 'Remind',
+                  label: 'Cobrar',
                   onTap: () => _sendReminder(context),
                 ),
                 const SizedBox(width: AppSpacing.smd),
               ],
               QuickAction(
                 icon: Icons.copy_outlined,
-                label: 'Duplicate',
+                label: 'Duplicar',
                 onTap: () => _duplicate(context, ref),
               ),
               const SizedBox(width: AppSpacing.smd),
               QuickAction(
                 icon: Icons.ios_share,
-                label: 'Share PDF',
+                label: 'Compartilhar PDF',
                 onTap: () => _sharePdf(context),
               ),
             ],
@@ -196,23 +196,23 @@ final class _DetailBody extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           if (invoice.status == InvoiceStatus.draft)
             VaultButton(
-              label: 'Mark as Sent',
+              label: 'Marcar como enviada',
               onPressed: () =>
                   notifier.setInvoiceStatus(invoice.id, InvoiceStatus.sent),
             ),
           if (invoice.status == InvoiceStatus.sent)
             VaultButton(
-              label: 'Mark as Paid',
+              label: 'Marcar como paga',
               onPressed: () =>
                   notifier.setInvoiceStatus(invoice.id, InvoiceStatus.paid),
             ),
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'Items'),
+          const SectionHeader(title: 'Itens'),
           InvoiceItemsCard(invoice: invoice),
           if (invoice.payments.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.lg),
             const SizedBox(height: AppSpacing.lg),
-            const SectionHeader(title: 'Payments'),
+            const SectionHeader(title: 'Pagamentos'),
             PaymentHistoryCard(
               invoice: invoice,
               onRemove: (payment) =>
@@ -220,19 +220,19 @@ final class _DetailBody extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'PDF template'),
+          const SectionHeader(title: 'Modelo do PDF'),
           TemplatePicker(
             selected: invoice.template,
             onChanged: (template) =>
                 notifier.setInvoiceTemplate(invoice.id, template),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'Activity'),
+          const SectionHeader(title: 'Histórico'),
           VaultCard(child: InvoiceTimeline(invoice: invoice)),
           if (invoice.notes.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.lg),
             const SizedBox(height: AppSpacing.lg),
-            const SectionHeader(title: 'Notes'),
+            const SectionHeader(title: 'Observações'),
             VaultCard(child: Text(invoice.notes)),
           ],
           const SizedBox(height: AppSpacing.xl),

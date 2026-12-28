@@ -114,10 +114,10 @@ final class _ExpenseFormState extends State<_ExpenseForm> {
 
     setState(() {
       _descriptionError = description.isEmpty
-          ? 'Description is required'
+          ? 'Informe a descrição'
           : null;
       _amountError = (amount == null || amount.isNegative || amount.isZero)
-          ? 'Enter an amount like 25.00'
+          ? 'Informe um valor como 25,00'
           : null;
     });
     if (_descriptionError != null || _amountError != null) return;
@@ -146,11 +146,11 @@ final class _ExpenseFormState extends State<_ExpenseForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.existing == null ? 'Add expense' : 'Edit expense',
+            widget.existing == null ? 'Adicionar despesa' : 'Editar despesa',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: AppSpacing.md),
-          Text('Category', style: AppTextStyles.label),
+          Text('Categoria', style: AppTextStyles.label),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
@@ -169,9 +169,9 @@ final class _ExpenseFormState extends State<_ExpenseForm> {
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
             key: const Key('expense-description'),
-            label: 'Description',
+            label: 'Descrição',
             controller: _description,
-            hint: 'e.g. Figma subscription',
+            hint: 'ex.: Assinatura de ferramenta',
             errorText: _descriptionError,
             autofocus: widget.existing == null,
           ),
@@ -182,7 +182,7 @@ final class _ExpenseFormState extends State<_ExpenseForm> {
               Expanded(
                 child: VaultTextField(
                   key: const Key('expense-amount'),
-                  label: 'Amount ($_currency)',
+                  label: 'Valor ($_currency)',
                   controller: _amount,
                   hint: '25.00',
                   errorText: _amountError,
@@ -194,7 +194,7 @@ final class _ExpenseFormState extends State<_ExpenseForm> {
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: DateField(
-                  label: 'Date',
+                  label: 'Data',
                   value: Formats.date(_date),
                   onTap: _pickDate,
                 ),
@@ -207,14 +207,14 @@ final class _ExpenseFormState extends State<_ExpenseForm> {
             onChanged: (currency) => setState(() => _currency = currency),
           ),
           const SizedBox(height: AppSpacing.md),
-          Text('Client (optional)', style: AppTextStyles.label),
+          Text('Cliente (opcional)', style: AppTextStyles.label),
           const SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<String?>(
             key: const Key('expense-client'),
             initialValue: _clientId,
-            hint: const Text('Not linked to a client'),
+            hint: const Text('Sem cliente vinculado'),
             items: [
-              const DropdownMenuItem<String?>(child: Text('No client')),
+              const DropdownMenuItem<String?>(child: Text('Sem cliente')),
               for (final client in widget.clients)
                 DropdownMenuItem<String?>(
                   value: client.id,
@@ -226,14 +226,14 @@ final class _ExpenseFormState extends State<_ExpenseForm> {
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
             key: const Key('expense-note'),
-            label: 'Note (optional)',
+            label: 'Observação (opcional)',
             controller: _note,
-            hint: 'e.g. yearly plan, split with partner',
+            hint: 'ex.: plano anual, dividido com sócio',
           ),
           const SizedBox(height: AppSpacing.lg),
           VaultButton(
             key: const Key('expense-submit'),
-            label: widget.existing == null ? 'Add Expense' : 'Save Expense',
+            label: widget.existing == null ? 'Adicionar despesa' : 'Salvar despesa',
             onPressed: _submit,
           ),
           const SizedBox(height: AppSpacing.sm),

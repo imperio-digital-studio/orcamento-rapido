@@ -24,7 +24,7 @@ final class AppDataNotifier extends AsyncNotifier<AppData> {
   RecurringRunResult? _pendingRecurringRun;
 
   /// The result of the recurring run performed on load, handed out once so
-  /// the UI can surface a "N invoices generated" banner exactly one time.
+  /// the UI can surface a "N cobranças geradas" banner exactly one time.
   RecurringRunResult? takeRecurringRunResult() {
     final result = _pendingRecurringRun;
     _pendingRecurringRun = null;
@@ -134,7 +134,7 @@ final class AppDataNotifier extends AsyncNotifier<AppData> {
   Future<Invoice> duplicateInvoice(String invoiceId) async {
     final source = _data.invoiceById(invoiceId);
     if (source == null) {
-      throw StateError('Invoice not found: $invoiceId');
+      throw StateError('Cobrança não encontrada: $invoiceId');
     }
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -250,7 +250,7 @@ final class AppDataNotifier extends AsyncNotifier<AppData> {
   /// same validity interval, conversion links cleared.
   Future<Estimate> duplicateEstimate(String estimateId) async {
     final source = _data.estimateById(estimateId);
-    if (source == null) throw StateError('Estimate not found: $estimateId');
+    if (source == null) throw StateError('Orçamento não encontrado: $estimateId');
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final validity = source.validUntil.difference(source.issueDate);
@@ -292,7 +292,7 @@ final class AppDataNotifier extends AsyncNotifier<AppData> {
   /// reference. Both changes land in a single commit.
   Future<Invoice> convertEstimateToInvoice(String estimateId) async {
     final estimate = _data.estimateById(estimateId);
-    if (estimate == null) throw StateError('Estimate not found: $estimateId');
+    if (estimate == null) throw StateError('Orçamento não encontrado: $estimateId');
 
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -446,11 +446,11 @@ final class AppDataNotifier extends AsyncNotifier<AppData> {
     String note = '',
   }) async {
     final invoice = _data.invoiceById(invoiceId);
-    if (invoice == null) throw StateError('Invoice not found: $invoiceId');
+    if (invoice == null) throw StateError('Cobrança não encontrada: $invoiceId');
 
     final validation = PaymentMath.validatePayment(invoice, amountMinor);
     if (!validation.isOk) {
-      throw ArgumentError('Invalid payment: ${validation.name}');
+      throw ArgumentError('Pagamento inválido: ${validation.name}');
     }
 
     final payment = Payment(

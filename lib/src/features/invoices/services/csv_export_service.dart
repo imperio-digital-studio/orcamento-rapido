@@ -10,7 +10,7 @@ import 'package:orcamento_rapido/src/features/invoices/services/payment_math.dar
 /// spreadsheet regardless of locale.
 abstract final class CsvExportService {
   static const String header =
-      'Number,Client,Issue Date,Due Date,Status,Currency,Total,Paid,Balance';
+      'Número,Cliente,Emissão,Vencimento,Status,Moeda,Total,Pago,Saldo';
 
   static String buildCsv({
     required List<Invoice> invoices,
@@ -28,7 +28,7 @@ abstract final class CsvExportService {
       rows.add(
         [
           escape(invoice.number),
-          escape(data.clientById(invoice.clientId)?.name ?? 'Unknown'),
+          escape(data.clientById(invoice.clientId)?.name ?? 'Desconhecido'),
           _isoDate(invoice.issueDate),
           _isoDate(invoice.dueDate),
           escape(_status(invoice, now)),
@@ -43,10 +43,9 @@ abstract final class CsvExportService {
   }
 
   static String _status(Invoice invoice, DateTime now) {
-    if (invoice.isOverdue(now)) return 'Overdue';
-    if (PaymentMath.isPartiallyPaid(invoice)) return 'Partially paid';
-    return invoice.status.name[0].toUpperCase() +
-        invoice.status.name.substring(1);
+    if (invoice.isOverdue(now)) return 'Vencida';
+    if (PaymentMath.isPartiallyPaid(invoice)) return 'Parcialmente paga';
+    return invoice.status.label;
   }
 
   static String _isoDate(DateTime date) =>

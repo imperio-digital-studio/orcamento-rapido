@@ -28,7 +28,7 @@ final class _ClientsScreenState extends ConsumerState<ClientsScreen> {
     final asyncData = ref.watch(appDataProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Clients')),
+      appBar: AppBar(title: const Text('Clientes')),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.go('/clients/new'),
         child: const Icon(Icons.person_add_alt),
@@ -49,8 +49,8 @@ final class _ClientsScreenState extends ConsumerState<ClientsScreen> {
           if (data.clients.isEmpty) {
             return const AppEmptyState(
               icon: Icons.people_outline,
-              title: 'No clients yet',
-              message: 'Add the people and companies you bill.',
+              title: 'Nenhum cliente ainda',
+              message: 'Cadastre as pessoas e empresas para quem você cobra.',
             );
           }
 
@@ -65,7 +65,7 @@ final class _ClientsScreenState extends ConsumerState<ClientsScreen> {
                 ),
                 child: AppSearchField(
                   controller: _search,
-                  hint: 'Search clients',
+                  hint: 'Buscar cliente',
                   onChanged: (_) => setState(() {}),
                 ),
               ),
@@ -73,8 +73,8 @@ final class _ClientsScreenState extends ConsumerState<ClientsScreen> {
                 child: clients.isEmpty
                     ? const AppEmptyState(
                         icon: Icons.search_off,
-                        title: 'No matches',
-                        message: 'No clients match your search.',
+                        title: 'Nada encontrado',
+                        message: 'Nenhum cliente com essa busca.',
                       )
                     : ListView(
                         padding: const EdgeInsets.fromLTRB(
@@ -120,6 +120,6 @@ final class _ClientsScreenState extends ConsumerState<ClientsScreen> {
 
   String _invoiceCount(AppData data, String clientId) {
     final count = data.invoicesForClient(clientId).length;
-    return count == 1 ? '1 invoice' : '$count invoices';
+    return count == 1 ? '1 cobrança' : '$count cobranças';
   }
 }

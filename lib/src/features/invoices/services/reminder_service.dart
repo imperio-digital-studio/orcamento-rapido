@@ -18,15 +18,15 @@ abstract final class ReminderService {
     final overdue = invoice.isOverdue(now);
 
     final buffer = StringBuffer()
-      ..write('Hi ${client.name},\n\n')
+      ..write('Olá ${client.name},\n\n')
       ..write(
         overdue
-            ? 'Just a friendly reminder that invoice ${invoice.number} '
-                  'for ${balance.format()} was due on $due.'
-            : 'Just a friendly reminder that invoice ${invoice.number} '
-                  'for ${balance.format()} is due on $due.',
+            ? 'Passando para lembrar que a cobrança ${invoice.number} '
+                  'de ${balance.format()} venceu em $due.'
+            : 'Passando para lembrar que a cobrança ${invoice.number} '
+                  'de ${balance.format()} vence em $due.',
       )
-      ..write('\n\nThank you!');
+      ..write('\n\nObrigado!');
     if (profile.displayName.isNotEmpty) {
       buffer.write('\n${profile.displayName}');
     }

@@ -21,16 +21,16 @@ final class EstimateStatusChip extends StatelessWidget {
     final expired = estimate.isExpired(DateTime.now());
 
     final (label, color, container) = switch ((expired, estimate.status)) {
-      (true, _) => ('Expired', c.warning, c.warningContainer),
-      (_, EstimateStatus.draft) => ('Draft', c.textSecondary, c.surfaceAlt),
-      (_, EstimateStatus.sent) => ('Sent', c.info, c.infoContainer),
+      (true, _) => ('Expirado', c.warning, c.warningContainer),
+      (_, EstimateStatus.draft) => ('Rascunho', c.textSecondary, c.surfaceAlt),
+      (_, EstimateStatus.sent) => ('Enviada', c.info, c.infoContainer),
       (_, EstimateStatus.accepted) => (
-        'Accepted',
+        'Aceito',
         c.positive,
         c.positiveContainer,
       ),
       (_, EstimateStatus.declined) => (
-        'Declined',
+        'Recusado',
         c.negative,
         c.negativeContainer,
       ),
@@ -64,7 +64,7 @@ final class EstimateTile extends StatelessWidget {
       onTap: onTap,
       title: estimate.number,
       subtitle:
-          '$clientName · valid until ${Formats.date(estimate.validUntil)}',
+          '$clientName · válido até ${Formats.date(estimate.validUntil)}',
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

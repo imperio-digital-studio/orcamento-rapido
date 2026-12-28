@@ -22,7 +22,7 @@ abstract final class MinimalTemplate {
       ],
       if (ctx.invoice.notes.trim().isNotEmpty) ...[
         pw.SizedBox(height: 26),
-        PdfBlocks.notes(ctx, title: 'NOTES'),
+        PdfBlocks.notes(ctx, title: 'OBSERVAÇÕES'),
       ],
       if (ctx.conversionNote != null) ...[
         pw.SizedBox(height: 26),
@@ -86,14 +86,14 @@ abstract final class MinimalTemplate {
     return pw.Row(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        column('BILLED TO', PdfBlocks.clientLines(ctx)),
-        column('FROM', [
+        column('CLIENTE', PdfBlocks.clientLines(ctx)),
+        column('DE', [
           pw.Text(ctx.profile.displayName, style: style.strong(size: 11)),
           ...PdfBlocks.businessLines(ctx, align: pw.TextAlign.left),
         ]),
-        column('DATES', [
+        column('DATAS', [
           pw.Text(
-            'Issued ${Formats.date(ctx.invoice.issueDate)}',
+            'Emitida em ${Formats.date(ctx.invoice.issueDate)}',
             style: style.body(size: 9.5),
           ),
           pw.SizedBox(height: 3),
@@ -141,21 +141,21 @@ abstract final class MinimalTemplate {
           repeat: true,
           children: [
             cell(
-              'Description',
+              'Descrição',
               textStyle: style.body(size: 8.5, color: PdfStyle.faintText),
             ),
             cell(
-              'Qty',
-              textStyle: style.body(size: 8.5, color: PdfStyle.faintText),
-              align: pw.TextAlign.right,
-            ),
-            cell(
-              'Unit price',
+              'Qtd.',
               textStyle: style.body(size: 8.5, color: PdfStyle.faintText),
               align: pw.TextAlign.right,
             ),
             cell(
-              'Amount',
+              'Preço unitário',
+              textStyle: style.body(size: 8.5, color: PdfStyle.faintText),
+              align: pw.TextAlign.right,
+            ),
+            cell(
+              'Valor',
               textStyle: style.body(size: 8.5, color: PdfStyle.faintText),
               align: pw.TextAlign.right,
             ),

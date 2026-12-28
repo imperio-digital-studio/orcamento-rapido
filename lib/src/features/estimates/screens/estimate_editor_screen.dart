@@ -129,9 +129,9 @@ final class _EstimateEditorScreenState
   Future<void> _save() async {
     setState(() {
       _validationError = _clientId == null
-          ? 'Select a client before saving.'
+          ? 'Selecione um cliente antes de salvar.'
           : _items.isEmpty
-          ? 'Add at least one line item.'
+          ? 'Adicione pelo menos um item.'
           : null;
     });
     if (_validationError != null) return;
@@ -196,7 +196,7 @@ final class _EstimateEditorScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isNew ? 'New Estimate' : 'Edit ${_original!.number}'),
+        title: Text(isNew ? 'Novo orçamento' : 'Editar ${_original!.number}'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(
@@ -214,7 +214,7 @@ final class _EstimateEditorScreenState
             children: [
               Expanded(
                 child: DateField(
-                  label: 'Issue date',
+                  label: 'Data de emissão',
                   value: Formats.date(_issueDate),
                   onTap: () => _pickDate(isIssue: true),
                 ),
@@ -222,7 +222,7 @@ final class _EstimateEditorScreenState
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: DateField(
-                  label: 'Valid until',
+                  label: 'Válido até',
                   value: Formats.date(_validUntil),
                   onTap: () => _pickDate(isIssue: false),
                 ),
@@ -256,9 +256,9 @@ final class _EstimateEditorScreenState
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Notes / terms',
+            label: 'Observações / condições',
             controller: _notes,
-            hint: 'e.g. Prices valid for 30 days. 50% upfront.',
+            hint: 'ex.: Preços válidos por 30 dias. 50% de entrada.',
           ),
           const SizedBox(height: AppSpacing.lg),
           TotalsPreview(
@@ -274,7 +274,7 @@ final class _EstimateEditorScreenState
           const SizedBox(height: AppSpacing.md),
           VaultButton(
             key: const Key('save-estimate'),
-            label: 'Save Estimate',
+            label: 'Salvar orçamento',
             onPressed: _save,
           ),
           const SizedBox(height: AppSpacing.xl),

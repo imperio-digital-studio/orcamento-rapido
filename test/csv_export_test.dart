@@ -43,12 +43,12 @@ void main() {
       expect(lines[0], CsvExportService.header);
       expect(
         lines[1],
-        'INV-2026-0001,Ada Lovelace,2026-06-01,2026-06-15,Draft,USD,'
+        'INV-2026-0001,Ada Lovelace,2026-06-01,2026-06-15,Rascunho,USD,'
         '100.00,0.00,100.00',
       );
       expect(
         lines[2],
-        'INV-2026-0002,Ada Lovelace,2026-06-02,2026-07-20,Partially paid,'
+        'INV-2026-0002,Ada Lovelace,2026-06-02,2026-07-20,Parcialmente paga,'
         'USD,100.00,25.00,75.00',
       );
     });
@@ -77,8 +77,8 @@ void main() {
         data: data,
         now: now,
       );
-      expect(csv, contains(',Overdue,'));
-      expect(csv, contains(',Paid,'));
+      expect(csv, contains(',Vencida,'));
+      expect(csv, contains(',Paga,'));
       // A paid invoice's balance is always zero.
       expect(csv.split('\r\n').last, endsWith('100.00,0.00,0.00'));
     });
@@ -108,7 +108,7 @@ void main() {
         data: data,
         now: now,
       );
-      expect(csv, contains(',Unknown,'));
+      expect(csv, contains(',Desconhecido,'));
     });
   });
 
@@ -128,10 +128,10 @@ void main() {
         invoice: invoice,
         now: now,
       );
-      expect(text, contains('Hi Ada Lovelace'));
+      expect(text, contains('Olá Ada Lovelace'));
       expect(text, contains('INV-2026-0001'));
       expect(text, contains(r'$75.00')); // balance, not total
-      expect(text, contains('is due on'));
+      expect(text, contains('vence em'));
       expect(text, contains('Analytical Engines'));
     });
 
@@ -147,7 +147,7 @@ void main() {
         invoice: invoice,
         now: now,
       );
-      expect(text, contains('was due on'));
+      expect(text, contains('venceu em'));
     });
   });
 }

@@ -35,23 +35,23 @@ final class _OnboardingPage {
 const List<_OnboardingPage> _pages = [
   _OnboardingPage(
     Icons.picture_as_pdf_outlined,
-    'Invoices that look professional',
-    'Three polished PDF templates, automatic numbering, taxes and '
-        'discounts that always add up — share a finished invoice in '
-        'seconds.',
+    'Cobranças com cara profissional',
+    'Três modelos de PDF caprichados, numeração automática, impostos e '
+        'descontos que sempre fecham — compartilhe a cobrança pronta em '
+        'segundos.',
   ),
   _OnboardingPage(
     Icons.lock_outline,
-    'Your business data stays on this device',
-    'Everything is stored encrypted on your phone. No account, no cloud, '
-        'no tracking — and an encrypted backup file whenever you want one.',
+    'Os dados do seu negócio ficam neste aparelho',
+    'Tudo fica criptografado no seu celular. Sem conta, sem nuvem, '
+        'sem rastreio — e um arquivo de backup criptografado quando você quiser.',
   ),
   _OnboardingPage(
     Icons.trending_up,
-    'Get paid',
-    'Track payments and overdue invoices, record expenses, and watch '
-        'monthly profit — with estimates and recurring invoices doing the '
-        'busywork for you.',
+    'Receba em dia',
+    'Acompanhe pagamentos e cobranças vencidas, lance despesas e veja '
+        'o lucro do mês — com orçamentos e cobranças recorrentes fazendo o '
+        'trabalho repetido por você.',
   ),
 ];
 
@@ -107,7 +107,7 @@ final class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   TextButton(
                     key: const Key('onboarding-skip'),
                     onPressed: _finish,
-                    child: const Text('Skip'),
+                    child: const Text('Pular'),
                   ),
                 ],
               ),
@@ -178,7 +178,7 @@ final class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: const EdgeInsets.all(AppSpacing.gutter),
               child: VaultButton(
                 key: const Key('onboarding-next'),
-                label: isLast ? 'Get started' : 'Next',
+                label: isLast ? 'Começar' : 'Avançar',
                 onPressed: _next,
               ),
             ),

@@ -2,7 +2,6 @@ import 'package:core_theme/core_theme.dart';
 import 'package:core_ui/core_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:orcamento_rapido/src/core/data/app_data.dart';
 import 'package:orcamento_rapido/src/core/formats.dart';
 import 'package:orcamento_rapido/src/core/money/money.dart';
@@ -63,11 +62,11 @@ final class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Expenses'),
+        title: const Text('Despesas'),
         actions: [
           if (hasExpenses)
             IconButton(
-              tooltip: 'Export CSV',
+              tooltip: 'Exportar CSV',
               icon: const Icon(Icons.file_upload_outlined),
               onPressed: _exportCsv,
             ),
@@ -105,14 +104,14 @@ final class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                     0,
                   ),
                   child: AppSearchField(
-                    hint: 'Search description or note',
+                    hint: 'Buscar descrição ou observação',
                     onChanged: (v) => setState(() => _search = v),
                   ),
                 ),
                 FilterBar<ExpenseCategory?>(
                   values: [null, ...ExpenseCategory.values],
                   selected: _filter,
-                  label: (c) => c?.label ?? 'All',
+                  label: (c) => c?.label ?? 'Todas',
                   icon: (c) => c == null ? null : expenseCategoryIcon(c),
                   onSelected: (c) => setState(() => _filter = c),
                 ),
@@ -122,14 +121,14 @@ final class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                     ? AppEmptyState(
                         icon: Icons.receipt_outlined,
                         title: data.expenses.isEmpty
-                            ? 'No expenses yet'
+                            ? 'Nenhuma despesa ainda'
                             : q.isNotEmpty
-                            ? 'No matches'
-                            : 'No ${_filter?.label.toLowerCase()} expenses',
+                            ? 'Nada encontrado'
+                            : 'Nenhuma despesa de ${_filter?.label.toLowerCase()}',
                         message: data.expenses.isEmpty
-                            ? 'Tap + to record your first business cost.'
+                            ? 'Toque em + para lançar o primeiro custo do negócio.'
                             : q.isNotEmpty
-                            ? 'No expenses match "$_search".'
+                            ? 'Nenhuma despesa com "$_search".'
                             : null,
                       )
                     : _GroupedExpenseList(
@@ -191,7 +190,7 @@ final class _GroupedExpenseList extends ConsumerWidget {
           children: [
             if (index > 0) const SizedBox(height: AppSpacing.lg),
             SectionHeader(
-              title: DateFormat.yMMMM().format(month),
+              title: Formats.monthYear(month),
               trailing: AmountText(
                 monthTotals[month]!,
                 style: AppTextStyles.number,
@@ -257,12 +256,12 @@ final class _ExpenseTile extends ConsumerWidget {
                     .read(appDataProvider.notifier)
                     .deleteExpense(expense.id);
                 messenger.showSnackBar(
-                  const SnackBar(content: Text('Expense deleted')),
+                  const SnackBar(content: Text('Despesa excluída')),
                 );
               }
             },
             itemBuilder: (context) => const [
-              PopupMenuItem(value: 'delete', child: Text('Delete')),
+              PopupMenuItem(value: 'delete', child: Text('Excluir')),
             ],
           ),
         ],

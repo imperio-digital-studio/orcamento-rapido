@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:core_theme/core_theme.dart';
 import 'package:core_ui/core_ui.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:orcamento_rapido/src/core/data/app_data.dart';
+import 'package:orcamento_rapido/src/core/formats.dart';
 import 'package:orcamento_rapido/src/core/providers.dart';
 import 'package:orcamento_rapido/src/core/widgets/amount_text.dart';
 import 'package:orcamento_rapido/src/core/widgets/donation_card.dart';
@@ -59,7 +59,7 @@ final class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     });
   }
 
-  /// Surfaces the "N invoices generated from recurring schedules" banner
+  /// Surfaces the "N cobranças geradas das recorrências" banner
   /// exactly once after the load-time materializer run.
   void _maybeAnnounceRecurringRun() {
     if (_checkedRecurringRun) return;
@@ -74,7 +74,7 @@ final class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         SnackBar(
           content: Text(result.summary),
           action: SnackBarAction(
-            label: 'View',
+            label: 'Ver',
             onPressed: () {
               if (mounted) context.go('/invoices');
             },
@@ -146,12 +146,12 @@ final class _DashboardBody extends ConsumerWidget {
       ),
       children: [
         Text(
-          DateFormat('EEEE, d MMMM').format(now),
+          Formats.weekdayDate(now),
           style: AppTextStyles.label.copyWith(color: c.textSecondary),
         ),
         const SizedBox(height: 2),
         Text(
-          name.isEmpty ? 'Dashboard' : name,
+          name.isEmpty ? 'Início' : name,
           style: AppTextStyles.h2.copyWith(color: c.textPrimary),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -160,11 +160,11 @@ final class _DashboardBody extends ConsumerWidget {
         const DonationCard(),
         const SizedBox(height: AppSpacing.lg),
         HeroMetricCard(
-          label: 'Outstanding',
+          label: 'A receber',
           trailing: stats.overdueCount > 0
               ? DeltaBadge(
                   delta: 0,
-                  label: '${stats.overdueCount} overdue',
+                  label: '${stats.overdueCount} vencidas',
                   polarity: DeltaPolarity.upIsBad,
                   subtle: true,
                 )
@@ -173,19 +173,19 @@ final class _DashboardBody extends ConsumerWidget {
           delta: Flexible(
             child: Text(
               openCount == 1
-                  ? 'Across 1 open invoice'
-                  : 'Across $openCount open invoices',
+                  ? 'Em 1 cobrança aberta'
+                  : 'Em $openCount cobranças abertas',
               style: AppTextStyles.bodySmall.copyWith(color: c.textSecondary),
             ),
           ),
           footer: [
             StatTile(
-              label: 'Overdue (${stats.overdueCount})',
+              label: 'Vencidas (${stats.overdueCount})',
               value: stats.overdueAmount.format(),
               valueColor: stats.overdueCount > 0 ? c.negative : null,
             ),
             StatTile(
-              label: 'Paid this month',
+              label: 'Recebido no mês',
               value: stats.paidThisMonth.format(),
               valueColor: c.positive,
             ),
@@ -197,8 +197,8 @@ final class _DashboardBody extends ConsumerWidget {
           children: [
             Expanded(
               child: MetricCard(
-                label: 'Expenses',
-                caption: 'This month',
+                label: 'Despesas',
+                caption: 'Este mês',
                 icon: Icons.payments_outlined,
                 value: AmountText(
                   expenseStats.thisMonth,
@@ -209,8 +209,8 @@ final class _DashboardBody extends ConsumerWidget {
             const SizedBox(width: AppSpacing.smd),
             Expanded(
               child: MetricCard(
-                label: 'Profit',
-                caption: 'This month',
+                label: 'Lucro',
+                caption: 'Este mês',
                 icon: Icons.trending_up,
                 value: AmountText(
                   profitThisMonth,
@@ -235,7 +235,7 @@ final class _DashboardBody extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Revenue vs expenses — last 6 months',
+                'Receita x despesas — últimos 6 meses',
                 style: AppTextStyles.label.copyWith(color: c.textSecondary),
               ),
               const SizedBox(height: AppSpacing.md),
@@ -250,8 +250,8 @@ final class _DashboardBody extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         SectionHeader(
-          title: 'Recent invoices',
-          actionLabel: 'View all',
+          title: 'Cobranças recentes',
+          actionLabel: 'Ver tudo',
           onAction: () => context.go('/invoices'),
         ),
         RowGroup(
@@ -261,7 +261,7 @@ final class _DashboardBody extends ConsumerWidget {
               InvoiceTile(
                 invoice: invoice,
                 clientName:
-                    data.clientById(invoice.clientId)?.name ?? 'Unknown',
+                    data.clientById(invoice.clientId)?.name ?? 'Desconhecido',
                 onTap: () => context.go('/invoices/${invoice.id}'),
               ),
           ],
@@ -273,12 +273,12 @@ final class _DashboardBody extends ConsumerWidget {
 
 String _otherCurrencyNote(DashboardStats stats, ExpenseStats expenseStats) {
   final parts = <String>[
-    if (stats.otherCurrencyCount > 0) '${stats.otherCurrencyCount} invoice(s)',
+    if (stats.otherCurrencyCount > 0) '${stats.otherCurrencyCount} cobrança(s)',
     if (expenseStats.otherCurrencyCount > 0)
-      '${expenseStats.otherCurrencyCount} expense(s)',
+      '${expenseStats.otherCurrencyCount} despesa(s)',
   ];
-  return '${parts.join(' and ')} in other currencies are not included '
-      '(stats use ${stats.currency}).';
+  return '${parts.join(' e ')} em outras moedas não entraram na conta '
+      '(valores em ${stats.currency}).';
 }
 
 /// The dashboard before the first invoice: where to start.
@@ -291,22 +291,22 @@ class _EmptyDashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppEmptyState(
       icon: Icons.receipt_long_outlined,
-      title: needsProfile ? 'Welcome to Orçamento Rápido' : 'No invoices yet',
+      title: needsProfile ? 'Bem-vindo ao Orçamento Rápido' : 'Nenhuma cobrança ainda',
       message: needsProfile
-          ? 'Start with your business details. They appear on every '
-                'invoice you send.'
-          : 'Create your first invoice to see your business at a '
-                'glance.',
+          ? 'Comece pelos dados do seu negócio. Eles aparecem em toda '
+                'cobrança que você enviar.'
+          : 'Crie sua primeira cobrança para ver seu negócio '
+                'de relance.',
       action: VaultButton(
         key: needsProfile ? const Key('setup-profile-cta') : null,
-        label: needsProfile ? 'Set up your business profile' : 'New Invoice',
+        label: needsProfile ? 'Configurar meu negócio' : 'Nova cobrança',
         isFullWidth: false,
         onPressed: () =>
             context.go(needsProfile ? '/settings' : '/invoices/new'),
       ),
       secondaryAction: needsProfile
           ? VaultButton(
-              label: 'New Invoice',
+              label: 'Nova cobrança',
               isFullWidth: false,
               variant: VaultButtonVariant.secondary,
               onPressed: () => context.go('/invoices/new'),

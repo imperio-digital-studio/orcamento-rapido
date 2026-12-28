@@ -15,11 +15,11 @@ enum PaymentMethod {
   );
 
   String get label => switch (this) {
-    PaymentMethod.bankTransfer => 'Bank transfer',
-    PaymentMethod.cash => 'Cash',
-    PaymentMethod.card => 'Card',
+    PaymentMethod.bankTransfer => 'Transferência bancária',
+    PaymentMethod.cash => 'Dinheiro',
+    PaymentMethod.card => 'Cartão',
     PaymentMethod.paypal => 'PayPal',
-    PaymentMethod.other => 'Other',
+    PaymentMethod.other => 'Outro',
   };
 }
 

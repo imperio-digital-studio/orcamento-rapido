@@ -55,7 +55,7 @@ abstract final class ClassicTemplate {
                   children: [
                     pw.Text(
                       ctx.profile.displayName.isEmpty
-                          ? 'Invoice'
+                          ? 'Cobrança'
                           : ctx.profile.displayName,
                       style: style.heavy(size: 16),
                     ),
@@ -114,7 +114,7 @@ abstract final class ClassicTemplate {
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text('BILLED TO', style: style.overline()),
+              pw.Text('CLIENTE', style: style.overline()),
               pw.SizedBox(height: 6),
               ...PdfBlocks.clientLines(ctx),
             ],
@@ -125,8 +125,8 @@ abstract final class ClassicTemplate {
           width: 190,
           child: pw.Column(
             children: [
-              meta('${ctx.title} NO.', ctx.invoice.number),
-              meta('ISSUED', Formats.date(ctx.invoice.issueDate)),
+              meta('${ctx.title} Nº', ctx.invoice.number),
+              meta('EMISSÃO', Formats.date(ctx.invoice.issueDate)),
               meta(
                 ctx.dueLabel,
                 Formats.date(ctx.invoice.dueDate),
@@ -172,19 +172,19 @@ abstract final class ClassicTemplate {
           decoration: const pw.BoxDecoration(color: PdfStyle.faint),
           repeat: true,
           children: [
-            cell('DESCRIPTION', textStyle: style.overline(size: 7.5)),
+            cell('DESCRIÇÃO', textStyle: style.overline(size: 7.5)),
             cell(
-              'QTY',
+              'QTD.',
               textStyle: style.overline(size: 7.5),
               align: pw.TextAlign.right,
             ),
             cell(
-              'UNIT PRICE',
+              'PREÇO UNITÁRIO',
               textStyle: style.overline(size: 7.5),
               align: pw.TextAlign.right,
             ),
             cell(
-              'AMOUNT',
+              'VALOR',
               textStyle: style.overline(size: 7.5),
               align: pw.TextAlign.right,
             ),

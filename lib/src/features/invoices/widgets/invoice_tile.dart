@@ -34,7 +34,7 @@ final class InvoiceTile extends StatelessWidget {
     return AppListRow(
       onTap: onTap,
       title: invoice.number,
-      subtitle: 'Due ${Formats.dateShort(invoice.dueDate)} · $clientName',
+      subtitle: 'Vence ${Formats.dateShort(invoice.dueDate)} · $clientName',
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

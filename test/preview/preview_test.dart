@@ -35,7 +35,7 @@ void main() {
   }
 
   shot('dashboard', () => const DashboardScreen(), height: 1500);
-  shot('invoices', () => const InvoicesScreen());
+  shot('cobranças', () => const InvoicesScreen());
   shot(
     'invoice-detail',
     () => const InvoicePreviewScreen(invoiceId: 'part-1'),
@@ -49,7 +49,7 @@ void main() {
   shot('clients', () => const ClientsScreen());
   shot('client-detail', () => const ClientDetailScreen(clientId: 'c2'));
   shot('expenses', () => const ExpensesScreen());
-  shot('estimates', () => const EstimatesScreen());
+  shot('orçamentos', () => const EstimatesScreen());
   shot(
     'estimate-detail',
     () => const EstimateDetailScreen(estimateId: 'est1'),

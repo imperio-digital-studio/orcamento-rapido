@@ -23,11 +23,11 @@ final class StatusChip extends StatelessWidget {
       partial,
       invoice.status,
     )) {
-      (true, _, _) => ('Overdue', c.negative, c.negativeContainer),
-      (_, true, _) => ('Partial', c.warning, c.warningContainer),
-      (_, _, InvoiceStatus.draft) => ('Draft', c.textSecondary, c.surfaceAlt),
-      (_, _, InvoiceStatus.sent) => ('Sent', c.info, c.infoContainer),
-      (_, _, InvoiceStatus.paid) => ('Paid', c.positive, c.positiveContainer),
+      (true, _, _) => ('Vencida', c.negative, c.negativeContainer),
+      (_, true, _) => ('Parcial', c.warning, c.warningContainer),
+      (_, _, InvoiceStatus.draft) => ('Rascunho', c.textSecondary, c.surfaceAlt),
+      (_, _, InvoiceStatus.sent) => ('Enviada', c.info, c.infoContainer),
+      (_, _, InvoiceStatus.paid) => ('Paga', c.positive, c.positiveContainer),
     };
 
     return AnimatedSwitcher(

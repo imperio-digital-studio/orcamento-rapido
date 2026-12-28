@@ -72,7 +72,7 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final taxBp = tryParseBasisPoints(_taxRate.text);
     setState(() {
       _taxRateError = (taxBp == null || taxBp < 0)
-          ? 'Enter a rate like 7.5'
+          ? 'Informe uma taxa como 7,5'
           : null;
     });
     if (_taxRateError != null) return;
@@ -93,7 +93,7 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Business profile saved')));
+    ).showSnackBar(const SnackBar(content: Text('Dados do negócio salvos')));
   }
 
   @override
@@ -134,38 +134,38 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 _apply(_storedProfile.copyWith(logoBase64: logo)),
           ),
           const SizedBox(height: AppSpacing.smd),
-          AppTextField(label: 'Your name', controller: _name, hint: 'Jane Doe'),
+          AppTextField(label: 'Seu nome', controller: _name, hint: 'Maria Silva'),
           const SizedBox(height: AppSpacing.smd),
           AppTextField(
-            label: 'Business name',
+            label: 'Nome do negócio',
             controller: _businessName,
-            hint: 'Jane Doe Studio',
+            hint: 'Maria Silva Serviços',
           ),
           const SizedBox(height: AppSpacing.smd),
           AppTextField(
-            label: 'Address',
+            label: 'Endereço',
             controller: _address,
-            hint: '123 Main St, Springfield',
+            hint: 'Rua Exemplo, 123, Centro',
           ),
           const SizedBox(height: AppSpacing.smd),
           AppTextField(
-            label: 'Email',
+            label: 'E-mail',
             controller: _email,
-            hint: 'jane@studio.dev',
+            hint: 'maria@meunegocio.com.br',
             keyboardType: TextInputType.emailAddress,
           ),
           const SizedBox(height: AppSpacing.smd),
           AppTextField(
-            label: 'Tax ID',
+            label: 'CPF/CNPJ',
             controller: _taxId,
-            hint: 'e.g. VAT / EIN number',
+            hint: 'ex.: CPF ou CNPJ',
           ),
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'Invoice defaults'),
+          const SectionHeader(title: 'Padrões da cobrança'),
           DropdownButtonFormField<String>(
             key: const Key('default-currency'),
             initialValue: _currency,
-            decoration: const InputDecoration(labelText: 'Default currency'),
+            decoration: const InputDecoration(labelText: 'Moeda padrão'),
             items: [
               for (final code in {..._orderedCurrencies()})
                 DropdownMenuItem(
@@ -181,7 +181,7 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             children: [
               Expanded(
                 child: AppTextField(
-                  label: 'Default tax rate (%)',
+                  label: 'Imposto padrão (%)',
                   controller: _taxRate,
                   hint: '7.5',
                   errorText: _taxRateError,
@@ -193,7 +193,7 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               const SizedBox(width: AppSpacing.smd),
               Expanded(
                 child: AppTextField(
-                  label: 'Invoice prefix',
+                  label: 'Prefixo da cobrança',
                   controller: _prefix,
                   hint: 'INV',
                 ),
@@ -201,9 +201,9 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          VaultButton(label: 'Save settings', onPressed: _save),
+          VaultButton(label: 'Salvar configurações', onPressed: _save),
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'Invoice PDFs'),
+          const SectionHeader(title: 'PDFs da cobrança'),
           AppSegmentedControl<InvoiceTemplateId>(
             key: const Key('default-template'),
             segments: [
@@ -216,8 +216,8 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            '${profile.defaultTemplate.description}. New invoices start with '
-            'this look; you can switch it per invoice.',
+            '${profile.defaultTemplate.description}. Cobranças novas começam com '
+            'esse visual; dá para trocar em cada cobrança.',
             style: AppTextStyles.bodySmall.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -226,8 +226,8 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               SettingsTile(
                 key: const Key('pdf-footer-toggle'),
                 icon: Icons.short_text,
-                title: 'PDF footer',
-                subtitle: '"Generated with Orçamento Rápido" credit line',
+                title: 'Rodapé do PDF',
+                subtitle: 'Linha "Gerado com o Orçamento Rápido"',
                 trailing: Switch(
                   value: profile.showPdfFooter,
                   onChanged: (value) =>
@@ -245,8 +245,8 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               SettingsTile(
                 key: const Key('backup-tile'),
                 icon: Icons.save_alt,
-                title: 'Backup & restore',
-                subtitle: 'Encrypted .orbackup export and import',
+                title: 'Backup e restauração',
+                subtitle: 'Exportar e importar .orbackup criptografado',
                 onTap: () => context.push('/settings/backup'),
               ),
             ],
@@ -260,12 +260,12 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onRevealGate: () => confirmAppLockIdentity(
                 context,
                 ref.read(lockControllerProvider),
-                reason: 'Show your backup passphrase',
+                reason: 'Mostrar sua senha de backup',
               ),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const SectionHeader(title: 'About'),
+          const SectionHeader(title: 'Sobre'),
           VaultCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,7 +280,7 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         children: [
                           Text('Orçamento Rápido', style: AppTextStyles.h4),
                           Text(
-                            'Version ${ref.watch(appVersionProvider).valueOrNull ?? ''}',
+                            'Versão ${ref.watch(appVersionProvider).valueOrNull ?? ''}',
                             style: AppTextStyles.bodySmall.copyWith(
                               color: c.textSecondary,
                             ),

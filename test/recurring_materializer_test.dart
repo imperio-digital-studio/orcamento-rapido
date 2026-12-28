@@ -213,7 +213,7 @@ void main() {
         'INV-2027-0002',
       ]);
       expect(result.updatedTemplates.single.nextRunDate, DateTime(2027, 3, 1));
-      expect(result.summary, '3 invoices generated from recurring schedules');
+      expect(result.summary, '3 cobranças geradas das recorrências');
     });
 
     test('weekly catch-up generates every missed week', () {
@@ -296,7 +296,7 @@ void main() {
     test('single invoice summary is singular', () {
       final t = makeTemplate(nextRunDate: DateTime(2026, 7, 1));
       final result = run([t], now: DateTime(2026, 7, 7));
-      expect(result.summary, '1 invoice generated from recurring schedules');
+      expect(result.summary, '1 cobrança gerada das recorrências');
     });
   });
 

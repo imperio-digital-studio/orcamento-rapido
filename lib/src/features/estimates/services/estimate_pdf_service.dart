@@ -31,13 +31,13 @@ final class EstimatePdfRequest {
   final Estimate estimate;
   final PdfFontBytes fonts;
 
-  /// Wall clock used only to derive the "Expired" status label.
+  /// Wall clock used only to derive the "Expirado" status label.
   final DateTime now;
 }
 
 /// Renders estimate PDFs by reusing the three invoice templates with an
-/// "ESTIMATE" title, a "VALID UNTIL" date, no payments section (estimates
-/// have none), and — after conversion — an "Estimate → Invoice" note.
+/// "ORÇAMENTO" title, a "VÁLIDO ATÉ" date, no payments section (estimates
+/// have none), and — after conversion — an "Orçamento → Cobrança" note.
 abstract final class EstimatePdfService {
   /// Builds the document synchronously. Exposed so tests can inspect it;
   /// app code should prefer [renderInBackground].
@@ -49,20 +49,20 @@ abstract final class EstimatePdfService {
       client: request.client,
       invoice: EstimateMath.shadowInvoice(estimate),
       style: style,
-      title: 'ESTIMATE',
-      dueLabel: 'VALID UNTIL',
-      totalLabel: 'Estimated Total',
+      title: 'ORÇAMENTO',
+      dueLabel: 'VÁLIDO ATÉ',
+      totalLabel: 'Total estimado',
       statusOverride: estimate.isExpired(request.now)
-          ? 'Expired'
+          ? 'Expirado'
           : estimate.status.label,
       conversionNote: estimate.isConverted
-          ? 'Estimate ${estimate.number} → '
-                'Invoice ${estimate.convertedInvoiceNumber ?? ''}'
+          ? 'Orçamento ${estimate.number} → '
+                'Cobrança ${estimate.convertedInvoiceNumber ?? ''}'
           : null,
     );
 
     final doc = pw.Document(
-      title: 'Estimate ${estimate.number}',
+      title: 'Orçamento ${estimate.number}',
       producer: 'Orçamento Rápido',
     );
 

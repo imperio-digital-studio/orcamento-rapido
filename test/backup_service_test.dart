@@ -171,7 +171,7 @@ void main() {
         invoices: [makeInvoice(id: 'i1', number: 'INV-2026-0001')],
       );
       final imported = AppData(
-        clients: [makeClient(id: 'c2', name: 'New Client')],
+        clients: [makeClient(id: 'c2', name: 'Novo cliente')],
         invoices: [makeInvoice(id: 'i2', number: 'INV-2026-0002')],
       );
       final merged = BackupService.merge(existing, imported);

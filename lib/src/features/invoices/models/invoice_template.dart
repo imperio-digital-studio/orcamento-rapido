@@ -14,14 +14,14 @@ enum InvoiceTemplateId {
       );
 
   String get label => switch (this) {
-    InvoiceTemplateId.classic => 'Classic',
-    InvoiceTemplateId.modern => 'Modern',
-    InvoiceTemplateId.minimal => 'Minimal',
+    InvoiceTemplateId.classic => 'Clássico',
+    InvoiceTemplateId.modern => 'Moderno',
+    InvoiceTemplateId.minimal => 'Minimalista',
   };
 
   String get description => switch (this) {
-    InvoiceTemplateId.classic => 'Traditional ruled table',
-    InvoiceTemplateId.modern => 'Color band header, airy',
-    InvoiceTemplateId.minimal => 'Typographic, monochrome',
+    InvoiceTemplateId.classic => 'Tabela tradicional com linhas',
+    InvoiceTemplateId.modern => 'Cabeçalho com faixa colorida, leve',
+    InvoiceTemplateId.minimal => 'Tipográfico, preto e branco',
   };
 }

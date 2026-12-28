@@ -68,13 +68,13 @@ final class Money implements Comparable<Money> {
     final trimmed = input.trim().replaceAll(',', '');
     final match = _decimalPattern.firstMatch(trimmed);
     if (match == null || trimmed.isEmpty || trimmed == '-' || trimmed == '+') {
-      throw FormatException('Invalid amount: "$input"');
+      throw FormatException('Valor inválido: "$input"');
     }
     final negative = match.group(1) == '-';
     final wholePart = match.group(2) ?? '0';
     final fracPart = match.group(3) ?? '';
     if ((match.group(2) ?? '').isEmpty && fracPart.isEmpty) {
-      throw FormatException('Invalid amount: "$input"');
+      throw FormatException('Valor inválido: "$input"');
     }
 
     var scaled = int.parse(wholePart) * _pow10(digits);
@@ -177,7 +177,7 @@ final class Money implements Comparable<Money> {
 
   void _assertSameCurrency(Money other) {
     if (other.currency != currency) {
-      throw ArgumentError('Currency mismatch: $currency vs ${other.currency}');
+      throw ArgumentError('Moedas diferentes: $currency e ${other.currency}');
     }
   }
 

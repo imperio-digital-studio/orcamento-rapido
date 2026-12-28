@@ -34,7 +34,7 @@ final class _LogoSectionState extends State<LogoSection> {
       if (!mounted) return;
       if (prepared == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("That image couldn't be read.")),
+          const SnackBar(content: Text("Não foi possível ler essa imagem.")),
         );
         return;
       }
@@ -69,12 +69,12 @@ final class _LogoSectionState extends State<LogoSection> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Business logo', style: AppTextStyles.h4),
+                Text('Logo do negócio', style: AppTextStyles.h4),
                 const SizedBox(height: 2),
                 Text(
                   logoBytes == null
-                      ? 'Appears at the top of your invoices.'
-                      : 'Shown on your invoice PDFs.',
+                      ? 'Aparece no topo das suas cobranças.'
+                      : 'Aparece nos PDFs das suas cobranças.',
                   style: AppTextStyles.bodySmall.copyWith(
                     color: c.textSecondary,
                   ),
@@ -91,13 +91,13 @@ final class _LogoSectionState extends State<LogoSection> {
           else ...[
             if (widget.profile.hasLogo)
               IconButton(
-                tooltip: 'Remove logo',
+                tooltip: 'Remover logo',
                 icon: const Icon(Icons.delete_outline, size: 20),
                 onPressed: () => widget.onLogoChanged(''),
               ),
             TextButton(
               onPressed: _pick,
-              child: Text(widget.profile.hasLogo ? 'Replace' : 'Add'),
+              child: Text(widget.profile.hasLogo ? 'Substituir' : 'Adicionar'),
             ),
           ],
         ],

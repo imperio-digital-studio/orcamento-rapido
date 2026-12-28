@@ -98,13 +98,13 @@ final class _PaymentFormState extends State<_PaymentForm> {
     }
 
     final error = amountMinor == null
-        ? 'Enter a valid amount'
+        ? 'Informe um valor válido'
         : switch (PaymentMath.validatePayment(widget.invoice, amountMinor)) {
             PaymentValidation.ok => null,
-            PaymentValidation.notPositive => 'Amount must be greater than zero',
+            PaymentValidation.notPositive => 'O valor precisa ser maior que zero',
             PaymentValidation.exceedsBalance =>
-              'That is more than the ${_balance.format()} still due',
-            PaymentValidation.alreadyPaid => 'This invoice is already paid',
+              'Isso é mais do que os ${_balance.format()} que ainda faltam',
+            PaymentValidation.alreadyPaid => 'Esta cobrança já está paga',
           };
     setState(() => _amountError = error);
     if (error != null) return;
@@ -128,10 +128,10 @@ final class _PaymentFormState extends State<_PaymentForm> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Record payment', style: theme.textTheme.titleLarge),
+          Text('Registrar pagamento', style: theme.textTheme.titleLarge),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Balance due: ${_balance.format()}',
+            'Saldo a receber: ${_balance.format()}',
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -141,7 +141,7 @@ final class _PaymentFormState extends State<_PaymentForm> {
               Expanded(
                 child: VaultTextField(
                   key: const Key('payment-amount'),
-                  label: 'Amount (${widget.invoice.currency})',
+                  label: 'Valor (${widget.invoice.currency})',
                   controller: _amount,
                   hint: _balance.toDecimalString(),
                   errorText: _amountError,
@@ -155,7 +155,7 @@ final class _PaymentFormState extends State<_PaymentForm> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Date', style: AppTextStyles.label),
+                    Text('Data', style: AppTextStyles.label),
                     const SizedBox(height: AppSpacing.sm),
                     InkWell(
                       onTap: _pickDate,
@@ -178,7 +178,7 @@ final class _PaymentFormState extends State<_PaymentForm> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text('Method', style: AppTextStyles.label),
+          Text('Forma de pagamento', style: AppTextStyles.label),
           const SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<PaymentMethod>(
             key: const Key('payment-method'),
@@ -191,14 +191,14 @@ final class _PaymentFormState extends State<_PaymentForm> {
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Note (optional)',
+            label: 'Observação (opcional)',
             controller: _note,
-            hint: 'e.g. Wire ref. 20260705-001',
+            hint: 'ex.: Pix em 05/07/2026',
           ),
           const SizedBox(height: AppSpacing.lg),
           VaultButton(
             key: const Key('payment-submit'),
-            label: 'Record Payment',
+            label: 'Registrar pagamento',
             onPressed: _submit,
           ),
           const SizedBox(height: AppSpacing.sm),

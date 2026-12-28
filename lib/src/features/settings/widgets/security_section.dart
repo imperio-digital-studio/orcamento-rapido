@@ -14,7 +14,7 @@ final class SecuritySection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(title: 'Security'),
+        const SectionHeader(title: 'Segurança'),
         AppLockSettings(controller: ref.watch(lockControllerProvider)),
       ],
     );

@@ -17,7 +17,7 @@ final class OnboardingSeenNotifier extends AsyncNotifier<bool> {
     return value == 'true';
   }
 
-  /// Marks the intro as seen (both "Get started" and "Skip" land here).
+  /// Marks the intro as seen (both "Começar" and "Pular" land here).
   Future<void> complete() async {
     state = const AsyncData(true);
     await ref.read(secureStorageProvider).write(key: storageKey, value: 'true');

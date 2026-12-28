@@ -111,12 +111,12 @@ final autoBackupServiceProvider = Provider<AutoBackupService>(
 );
 
 /// Produces the encrypted `.orbackup` bytes for the current ledger, reusing the
-/// existing [BackupService]. Fed to the auto-backup engine and "Back up now".
+/// existing [BackupService]. Fed to the auto-backup engine and "Fazer backup agora".
 final ledgerBackupProducerProvider = Provider<BackupProducer>((ref) {
   return (passphrase) async {
     final data = ref.read(appDataProvider).valueOrNull;
     if (data == null) {
-      throw StateError('Ledger data is not loaded yet.');
+      throw StateError('Os dados ainda não foram carregados.');
     }
     final raw = await ref
         .read(backupServiceProvider)

@@ -17,8 +17,8 @@ class InvoiceNotifier {
   static const List<NotifyChannel> channels = [
     NotifyChannel(
       id: 'invoice_reminders',
-      name: 'Invoice reminders',
-      description: 'Overdue and due-soon invoices',
+      name: 'Lembretes de cobrança',
+      description: 'Cobranças vencidas e vencendo',
       importance: NotifyImportance.high,
     ),
   ];
@@ -52,15 +52,15 @@ class InvoiceNotifier {
     if (await _storage.read(key: _lastShownKey) == todayKey) return;
 
     final parts = <String>[
-      if (overdue > 0) '$overdue overdue',
-      if (dueSoon > 0) '$dueSoon due soon',
+      if (overdue > 0) '$overdue vencida(s)',
+      if (dueSoon > 0) '$dueSoon vencendo em breve',
     ];
     await _notify.show(
       NotifyRequest(
         id: 800001,
         channelId: 'invoice_reminders',
-        title: overdue > 0 ? 'Invoices need attention' : 'Invoices due soon',
-        body: '${parts.join(' · ')}. Tap to review and send a reminder.',
+        title: overdue > 0 ? 'Cobranças precisam de atenção' : 'Cobranças vencendo em breve',
+        body: '${parts.join(' · ')}. Toque para revisar e enviar um lembrete.',
         payload: 'invoices',
       ),
     );

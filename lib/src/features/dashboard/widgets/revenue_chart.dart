@@ -134,11 +134,11 @@ final class RevenueChart extends StatelessWidget {
             children: [
               SizedBox(
                 width: 96,
-                child: ChartLegendRow(color: c.accent, label: 'Revenue'),
+                child: ChartLegendRow(color: c.accent, label: 'Receita'),
               ),
               SizedBox(
                 width: 96,
-                child: ChartLegendRow(color: c.textTertiary, label: 'Expenses'),
+                child: ChartLegendRow(color: c.textTertiary, label: 'Despesas'),
               ),
             ],
           ),

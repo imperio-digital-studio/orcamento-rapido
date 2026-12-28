@@ -12,7 +12,7 @@ import 'package:pdf/widgets.dart' as pw;
 /// Everything a template needs to lay out one document.
 ///
 /// Defaults render an invoice; the optional overrides let the same three
-/// templates render estimates ("ESTIMATE" title, "VALID UNTIL" date label,
+/// templates render estimates ("ORÇAMENTO" title, "VÁLIDO ATÉ" date label,
 /// custom status, a conversion note) without duplicating any layout.
 final class PdfInvoiceContext {
   PdfInvoiceContext({
@@ -20,9 +20,9 @@ final class PdfInvoiceContext {
     required this.client,
     required this.invoice,
     required this.style,
-    this.title = 'INVOICE',
-    this.dueLabel = 'DUE',
-    this.totalLabel = 'Total Due',
+    this.title = 'COBRANÇA',
+    this.dueLabel = 'VENCIMENTO',
+    this.totalLabel = 'Total a receber',
     this.statusOverride,
     this.conversionNote,
   }) : totals = InvoiceCalculator.calculate(invoice),
@@ -71,28 +71,27 @@ final class PdfInvoiceContext {
   String get statusLabel {
     final override = statusOverride;
     if (override != null) return override;
-    if (isPaid) return 'Paid';
-    if (!paid.isZero) return 'Partially paid';
-    return invoice.status.name[0].toUpperCase() +
-        invoice.status.name.substring(1);
+    if (isPaid) return 'Paga';
+    if (!paid.isZero) return 'Parcialmente paga';
+    return invoice.status.label;
   }
 
   /// Label + formatted value rows for the totals block, in print order.
-  /// The last row is the emphasized one ("Balance Due" / "Total").
+  /// The last row is the emphasized one ("Saldo a receber" / "Total").
   List<(String, String)> totalsRows() {
     final rows = <(String, String)>[
       ('Subtotal', totals.subtotal.format()),
-      if (!totals.discount.isZero) ('Discount', '-${totals.discount.format()}'),
+      if (!totals.discount.isZero) ('Desconto', '-${totals.discount.format()}'),
       if (invoice.taxRateBp != 0)
-        ('Tax (${formatBasisPoints(invoice.taxRateBp)}%)', totals.tax.format()),
+        ('Imposto (${formatBasisPoints(invoice.taxRateBp)}%)', totals.tax.format()),
     ];
     if (paid.isZero || paid.isNegative) {
       rows.add((totalLabel, totals.total.format()));
     } else {
       rows
         ..add(('Total', totals.total.format()))
-        ..add(('Paid', '-${paid.format()}'))
-        ..add(('Balance Due', balance.format()));
+        ..add(('Paga', '-${paid.format()}'))
+        ..add(('Saldo a receber', balance.format()));
     }
     return rows;
   }
@@ -117,14 +116,14 @@ abstract final class PdfBlocks {
       child: pw.Opacity(
         opacity: 0.07,
         child: pw.Text(
-          'PAID',
+          'PAGO',
           style: const pw.TextStyle(fontSize: 160, color: PdfStyle.paidGreen),
         ),
       ),
     );
   }
 
-  /// Page footer: optional "Generated with Orçamento Rápido" credit and page
+  /// Page footer: optional "Gerado com o Orçamento Rápido" credit and page
   /// numbers on multi-page invoices.
   static pw.Widget footer(
     pw.Context context,
@@ -132,7 +131,7 @@ abstract final class PdfBlocks {
     required bool showCredit,
   }) {
     final pageLabel = context.pagesCount > 1
-        ? 'Page ${context.pageNumber} of ${context.pagesCount}'
+        ? 'Página ${context.pageNumber} de ${context.pagesCount}'
         : '';
     if (!showCredit && pageLabel.isEmpty) return pw.SizedBox();
     return pw.Container(
@@ -144,7 +143,7 @@ abstract final class PdfBlocks {
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
           pw.Text(
-            showCredit ? 'Generated with Orçamento Rápido' : '',
+            showCredit ? 'Gerado com o Orçamento Rápido' : '',
             style: style.body(size: 8, color: PdfStyle.faintText),
           ),
           pw.Text(
@@ -156,7 +155,7 @@ abstract final class PdfBlocks {
     );
   }
 
-  /// "Paid on [date]" ribbon + payment history lines for invoices with
+  /// "Pago em [data]" ribbon + payment history lines for invoices with
   /// recorded payments.
   static pw.Widget paymentsBlock(PdfInvoiceContext ctx) {
     final style = ctx.style;
@@ -164,7 +163,7 @@ abstract final class PdfBlocks {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        pw.Text('PAYMENTS RECEIVED', style: style.overline()),
+        pw.Text('PAGAMENTOS RECEBIDOS', style: style.overline()),
         pw.SizedBox(height: 6),
         for (final payment in ctx.invoice.payments)
           pw.Padding(
@@ -188,7 +187,7 @@ abstract final class PdfBlocks {
     );
   }
 
-  /// "Estimate → Invoice" line printed on converted estimates.
+  /// "Orçamento → Cobrança" line printed on converted estimates.
   static pw.Widget conversionNote(PdfInvoiceContext ctx) {
     return pw.Container(
       padding: const pw.EdgeInsets.symmetric(vertical: 6, horizontal: 8),
@@ -203,7 +202,7 @@ abstract final class PdfBlocks {
   /// Notes / payment terms block.
   static pw.Widget notes(
     PdfInvoiceContext ctx, {
-    String title = 'NOTES & PAYMENT TERMS',
+    String title = 'OBSERVAÇÕES E CONDIÇÕES DE PAGAMENTO',
   }) {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -234,7 +233,7 @@ abstract final class PdfBlocks {
         pw.Text(profile.email, style: style.body(size: 9, color: color)),
       if (profile.taxId.isNotEmpty)
         pw.Text(
-          'Tax ID: ${profile.taxId}',
+          'CPF/CNPJ: ${profile.taxId}',
           style: style.body(size: 9, color: color),
         ),
     ];

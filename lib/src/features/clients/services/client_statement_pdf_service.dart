@@ -50,7 +50,7 @@ abstract final class ClientStatementPdfService {
     }
 
     final doc = pw.Document(
-      title: 'Statement — ${request.client.name}',
+      title: 'Extrato — ${request.client.name}',
       producer: 'Orçamento Rápido',
     );
     doc.addPage(
@@ -62,11 +62,11 @@ abstract final class ClientStatementPdfService {
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                request.profile.showPdfFooter ? 'Generated with Orçamento Rápido' : '',
+                request.profile.showPdfFooter ? 'Gerado com o Orçamento Rápido' : '',
                 style: style.body(size: 8, color: PdfStyle.faintText),
               ),
               pw.Text(
-                'Page ${context.pageNumber} of ${context.pagesCount}',
+                'Página ${context.pageNumber} de ${context.pagesCount}',
                 style: style.body(size: 8, color: PdfStyle.faintText),
               ),
             ],
@@ -116,7 +116,7 @@ abstract final class ClientStatementPdfService {
             pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text('STATEMENT', style: style.overline(size: 9)),
+                pw.Text('EXTRATO', style: style.overline(size: 9)),
                 pw.SizedBox(height: 4),
                 pw.Text(request.client.name, style: style.heavy(size: 20)),
                 if (request.client.company.isNotEmpty)
@@ -134,7 +134,7 @@ abstract final class ClientStatementPdfService {
                   style: style.strong(size: 11),
                 ),
                 pw.Text(
-                  'As of ${Formats.date(request.generatedOn)}',
+                  'Em ${Formats.date(request.generatedOn)}',
                   style: style.body(size: 9, color: PdfStyle.muted),
                 ),
               ],
@@ -170,10 +170,9 @@ abstract final class ClientStatementPdfService {
     }
 
     String statusLabel(Invoice invoice) {
-      if (invoice.isOverdue(now)) return 'Overdue';
-      if (PaymentMath.isPartiallyPaid(invoice)) return 'Partial';
-      return invoice.status.name[0].toUpperCase() +
-          invoice.status.name.substring(1);
+      if (invoice.isOverdue(now)) return 'Vencida';
+      if (PaymentMath.isPartiallyPaid(invoice)) return 'Parcial';
+      return invoice.status.label;
     }
 
     return pw.Table(
@@ -194,9 +193,9 @@ abstract final class ClientStatementPdfService {
           decoration: const pw.BoxDecoration(color: PdfStyle.faint),
           repeat: true,
           children: [
-            cell('INVOICE', textStyle: style.overline(size: 7.5)),
-            cell('ISSUED', textStyle: style.overline(size: 7.5)),
-            cell('DUE', textStyle: style.overline(size: 7.5)),
+            cell('COBRANÇA', textStyle: style.overline(size: 7.5)),
+            cell('EMISSÃO', textStyle: style.overline(size: 7.5)),
+            cell('VENCIMENTO', textStyle: style.overline(size: 7.5)),
             cell('STATUS', textStyle: style.overline(size: 7.5)),
             cell(
               'TOTAL',
@@ -204,7 +203,7 @@ abstract final class ClientStatementPdfService {
               align: pw.TextAlign.right,
             ),
             cell(
-              'BALANCE',
+              'SALDO',
               textStyle: style.overline(size: 7.5),
               align: pw.TextAlign.right,
             ),
@@ -267,11 +266,11 @@ abstract final class ClientStatementPdfService {
           child: pw.Column(
             children: [
               for (final entry in billed.entries)
-                row('Total billed (${entry.key})', entry.value.format()),
+                row('Total cobrado (${entry.key})', entry.value.format()),
               pw.Divider(color: PdfStyle.line, height: 10, thickness: 0.5),
               for (final entry in open.entries)
                 row(
-                  'Balance due (${entry.key})',
+                  'Saldo a receber (${entry.key})',
                   entry.value.format(),
                   strong: true,
                 ),

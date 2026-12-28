@@ -77,12 +77,12 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     await tester.pumpAndSettle();
 
-    expect(find.text('Outstanding'), findsOneWidget);
+    expect(find.text('A receber'), findsOneWidget);
     expect(find.textContaining('250.00', findRichText: true), findsWidgets);
-    expect(find.text('Paid this month'), findsOneWidget);
+    expect(find.text('Recebido no mês'), findsOneWidget);
     expect(find.text(r'$100.00'), findsWidgets);
-    expect(find.text('Overdue (0)'), findsOneWidget);
-    expect(find.text('Revenue vs expenses — last 6 months'), findsOneWidget);
+    expect(find.text('Vencidas (0)'), findsOneWidget);
+    expect(find.text('Receita x despesas — últimos 6 meses'), findsOneWidget);
 
     // Recent invoices list shows both invoices with the client name.
     await tester.scrollUntilVisible(find.text('INV-2026-0001'), 200);
@@ -104,9 +104,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Welcome to Orçamento Rápido'), findsOneWidget);
-      expect(find.text('Set up your business profile'), findsOneWidget);
-      expect(find.text('New Invoice'), findsOneWidget);
+      expect(find.textContaining('Bem-vindo ao Orçamento Rápido'), findsOneWidget);
+      expect(find.text('Configurar meu negócio'), findsOneWidget);
+      expect(find.text('Nova cobrança'), findsOneWidget);
     },
   );
 
@@ -135,9 +135,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('No invoices yet'), findsOneWidget);
-      expect(find.text('New Invoice'), findsOneWidget);
-      expect(find.text('Set up your business profile'), findsNothing);
+      expect(find.textContaining('Nenhuma cobrança ainda'), findsOneWidget);
+      expect(find.text('Nova cobrança'), findsOneWidget);
+      expect(find.text('Configurar meu negócio'), findsNothing);
     },
   );
 }

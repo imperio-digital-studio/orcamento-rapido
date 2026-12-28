@@ -51,7 +51,7 @@ final class _ClientEditorScreenState extends ConsumerState<ClientEditorScreen> {
 
   Future<void> _save(Client? existing) async {
     final name = _name.text.trim();
-    setState(() => _nameError = name.isEmpty ? 'Name is required' : null);
+    setState(() => _nameError = name.isEmpty ? 'Informe o nome' : null);
     if (_nameError != null) return;
 
     final notifier = ref.read(appDataProvider.notifier);
@@ -96,7 +96,7 @@ final class _ClientEditorScreenState extends ConsumerState<ClientEditorScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(existing == null ? 'New Client' : 'Edit Client'),
+        title: Text(existing == null ? 'Novo cliente' : 'Editar cliente'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(
@@ -105,40 +105,40 @@ final class _ClientEditorScreenState extends ConsumerState<ClientEditorScreen> {
         ),
         children: [
           VaultTextField(
-            label: 'Name',
+            label: 'Nome',
             controller: _name,
-            hint: 'Jane Doe',
+            hint: 'Maria Silva',
             errorText: _nameError,
             autofocus: existing == null,
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Company',
+            label: 'Empresa',
             controller: _company,
-            hint: 'Acme Inc.',
+            hint: 'Empresa Exemplo Ltda',
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Email',
+            label: 'E-mail',
             controller: _email,
-            hint: 'jane@acme.com',
+            hint: 'maria@empresa.com.br',
             keyboardType: TextInputType.emailAddress,
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Address',
+            label: 'Endereço',
             controller: _address,
-            hint: '123 Main St, Springfield',
+            hint: 'Rua Exemplo, 123, Centro',
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Notes',
+            label: 'Observações',
             controller: _notes,
-            hint: 'Prefers invoices at month end',
+            hint: 'Prefere cobrança no fim do mês',
           ),
           const SizedBox(height: AppSpacing.lg),
           VaultButton(
-            label: existing == null ? 'Add Client' : 'Save Changes',
+            label: existing == null ? 'Adicionar cliente' : 'Salvar alterações',
             onPressed: () => _save(existing),
           ),
         ],

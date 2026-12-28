@@ -25,15 +25,15 @@ final class ClientDropdown extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Client', style: AppTextStyles.label),
+        Text('Cliente', style: AppTextStyles.label),
         const SizedBox(height: AppSpacing.sm),
         DropdownButtonFormField<String>(
           key: const Key('client-dropdown'),
           initialValue: selectedId,
           hint: Text(
             clients.isEmpty
-                ? 'Add a client first (Clients tab)'
-                : 'Select a client',
+                ? 'Cadastre um cliente antes (aba Clientes)'
+                : 'Selecione um cliente',
           ),
           items: [
             for (final client in clients)
@@ -106,7 +106,7 @@ final class CurrencyDropdown extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Currency', style: AppTextStyles.label),
+        Text('Moeda', style: AppTextStyles.label),
         const SizedBox(height: AppSpacing.sm),
         DropdownButtonFormField<String>(
           initialValue: value,
@@ -123,7 +123,7 @@ final class CurrencyDropdown extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
             child: Text(
-              'Remove line items to change currency.',
+              'Remova os itens para trocar a moeda.',
               style: Theme.of(context).textTheme.labelSmall,
             ),
           ),
@@ -155,12 +155,12 @@ final class LineItemsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(
-          title: 'Line items',
+          title: 'Itens',
           trailing: TextButton.icon(
             key: const Key('add-line-item'),
             onPressed: onAdd,
             icon: const Icon(Icons.add, size: 18),
-            label: const Text('Add item'),
+            label: const Text('Adicionar item'),
           ),
         ),
         if (items.isEmpty)
@@ -169,7 +169,7 @@ final class LineItemsSection extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.sm),
                 child: Text(
-                  'No items yet. Tap "Add item" to bill your work.',
+                  'Nenhum item ainda. Toque em "Adicionar item" para cobrar seu serviço.',
                   style: AppTextStyles.bodySmall.copyWith(
                     color: c.textSecondary,
                   ),
@@ -198,7 +198,7 @@ final class LineItemsSection extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Remove item',
+                        tooltip: 'Remover item',
                         icon: const Icon(Icons.delete_outline, size: 20),
                         onPressed: () => onDelete(item),
                       ),
@@ -240,7 +240,7 @@ final class TaxDiscountSection extends StatelessWidget {
           children: [
             Expanded(
               child: VaultTextField(
-                label: 'Tax rate (%)',
+                label: 'Imposto (%)',
                 controller: taxRateController,
                 hint: '7.5',
                 keyboardType: const TextInputType.numberWithOptions(
@@ -253,8 +253,8 @@ final class TaxDiscountSection extends StatelessWidget {
             Expanded(
               child: VaultTextField(
                 label: discountType == DiscountType.fixed
-                    ? 'Discount ($currency)'
-                    : 'Discount (%)',
+                    ? 'Desconto ($currency)'
+                    : 'Desconto (%)',
                 controller: discountController,
                 hint: discountType == DiscountType.fixed ? '50.00' : '10',
                 keyboardType: const TextInputType.numberWithOptions(
@@ -268,9 +268,9 @@ final class TaxDiscountSection extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         AppSegmentedControl<DiscountType>(
           segments: const [
-            AppSegment(value: DiscountType.none, label: 'No discount'),
-            AppSegment(value: DiscountType.percent, label: 'Percent'),
-            AppSegment(value: DiscountType.fixed, label: 'Fixed'),
+            AppSegment(value: DiscountType.none, label: 'Sem desconto'),
+            AppSegment(value: DiscountType.percent, label: 'Porcentagem'),
+            AppSegment(value: DiscountType.fixed, label: 'Valor fixo'),
           ],
           selected: discountType,
           onChanged: onDiscountTypeChanged,
@@ -314,10 +314,10 @@ final class TotalsPreview extends StatelessWidget {
         children: [
           row('Subtotal', totals.subtotal.format()),
           if (!totals.discount.isZero)
-            row('Discount', '-${totals.discount.format()}'),
+            row('Desconto', '-${totals.discount.format()}'),
           if (invoice.taxRateBp != 0)
             row(
-              'Tax (${formatBasisPoints(invoice.taxRateBp)}%)',
+              'Imposto (${formatBasisPoints(invoice.taxRateBp)}%)',
               totals.tax.format(),
             ),
           const Divider(height: 16),

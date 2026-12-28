@@ -41,10 +41,10 @@ void main() {
     final lines = csv.split('\r\n');
     expect(
       lines.first,
-      'Date,Category,Description,Client,Currency,Amount,Note',
+      'Data,Categoria,Descrição,Cliente,Moeda,Valor,Observação',
     );
-    expect(lines[1], '2026-06-01,Supplies,Stock photos,,USD,120.50,');
-    expect(lines[2], '2026-07-05,Supplies,Stock photos,,USD,5.00,');
+    expect(lines[1], '2026-06-01,Materiais,Stock photos,,USD,120.50,');
+    expect(lines[2], '2026-07-05,Materiais,Stock photos,,USD,5.00,');
   });
 
   test('client link resolves to the client name', () {

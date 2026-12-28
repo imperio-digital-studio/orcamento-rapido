@@ -83,7 +83,8 @@ jobs:
             adb exec-out screencap -p > tela-claro.png
             adb shell uiautomator dump /sdcard/ui.xml
             adb pull /sdcard/ui.xml ui-claro.xml
-            grep -i "Welcome to" ui-claro.xml
+            grep -i "Bem-vindo ao Orçamento Rápido" ui-claro.xml
+            ! grep -i "Welcome to" ui-claro.xml
             adb shell input tap 972 2170
             sleep 3
             for i in 1 2 3 4 5; do adb shell input swipe 540 1800 540 500 300; sleep 1; done
@@ -101,7 +102,7 @@ jobs:
             adb exec-out screencap -p > tela-escuro.png
             adb shell uiautomator dump /sdcard/ui.xml
             adb pull /sdcard/ui.xml ui-escuro.xml
-            grep -i "Welcome to\|Apoiar o app" ui-escuro.xml
+            grep -i "Bem-vindo ao\|Apoiar o app" ui-escuro.xml
             adb logcat -d > logcat.txt
             ! grep -q "FATAL EXCEPTION" logcat.txt
             echo "TESTE PASSOU: instalou, abriu, tema claro/escuro, area de doacao visivel, sem crash"
@@ -127,14 +128,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: orcamento-rapido-apk-e-log
-      - name: Publicar APK na Release v1.0.1
+      - name: Publicar APK na Release v1.0.2
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           APK=$(find . -name 'app-release.apk' | head -1)
-          cp "$APK" orcamento-rapido-v1.0.1.apk
-          gh release view v1.0.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create v1.0.1 --repo "$GITHUB_REPOSITORY" \
-              --title "Orçamento Rápido 1.0.1 — Império Digital" \
-              --notes "Correção: app não abria e ícone não aparecia (pacote da tela inicial e ícone adaptativo). Testado em emulador Android no GitHub Actions antes de publicar: instala, abre, tema claro/escuro e área de doação conferidos."
-          gh release upload v1.0.1 orcamento-rapido-v1.0.1.apk --repo "$GITHUB_REPOSITORY" --clobber
+          cp "$APK" orcamento-rapido-v1.0.2.apk
+          gh release view v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create v1.0.2 --repo "$GITHUB_REPOSITORY" \
+              --title "Orçamento Rápido 1.0.2 — Império Digital" \
+              --notes "Tradução completa para português (pt-BR): todas as telas, menus, botões, diálogos, PDF do orçamento/cobrança, extrato, CSV e notificações em português, com datas em pt-BR. Testado em emulador Android no GitHub Actions antes de publicar: instala, abre, ícone, tema claro/escuro e área de doação conferidos, sem crash."
+          gh release upload v1.0.2 orcamento-rapido-v1.0.2.apk --repo "$GITHUB_REPOSITORY" --clobber

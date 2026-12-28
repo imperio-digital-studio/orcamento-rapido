@@ -40,12 +40,12 @@ final class _BackupScreenState extends ConsumerState<BackupScreen> {
     if (passphrase.length < BackupService.minPassphraseLength) {
       setState(
         () => _exportError =
-            'Use at least ${BackupService.minPassphraseLength} characters',
+            'Use pelo menos ${BackupService.minPassphraseLength} caracteres',
       );
       return;
     }
     if (passphrase != _confirm.text) {
-      setState(() => _exportError = 'Passphrases do not match');
+      setState(() => _exportError = 'As senhas não conferem');
       return;
     }
     setState(() {
@@ -62,7 +62,7 @@ final class _BackupScreenState extends ConsumerState<BackupScreen> {
       );
       final file = File('${dir.path}${Platform.pathSeparator}$name');
       await file.writeAsString(json, flush: true);
-      await Share.shareXFiles([XFile(file.path)], subject: 'Orçamento Rápido backup');
+      await Share.shareXFiles([XFile(file.path)], subject: 'Backup do Orçamento Rápido');
       await file.delete();
       if (mounted) {
         _passphrase.clear();
@@ -70,7 +70,7 @@ final class _BackupScreenState extends ConsumerState<BackupScreen> {
       }
     } catch (_) {
       if (mounted) {
-        setState(() => _exportError = 'Could not create the backup');
+        setState(() => _exportError = 'Não foi possível criar o backup');
       }
     } finally {
       if (mounted) setState(() => _exporting = false);
@@ -111,21 +111,21 @@ final class _BackupScreenState extends ConsumerState<BackupScreen> {
           .importBackup(imported, merge: choice == ImportMode.merge);
       _showSnack(
         choice == ImportMode.merge
-            ? 'Backup merged into your ledger'
-            : 'Ledger replaced from backup',
+            ? 'Backup mesclado aos seus dados'
+            : 'Dados substituídos pelo backup',
       );
     } catch (_) {
-      _showSnack('Could not read that file');
+      _showSnack('Não foi possível ler esse arquivo');
     } finally {
       if (mounted) setState(() => _importing = false);
     }
   }
 
   static String _describe(BackupError error) => switch (error) {
-    BackupError.wrongPassphrase => 'Wrong passphrase for this backup',
+    BackupError.wrongPassphrase => 'Senha errada para este backup',
     BackupError.unsupportedVersion =>
-      'This backup needs a newer version of Orçamento Rápido',
-    BackupError.invalidFormat => 'Not a Orçamento Rápido backup file',
+      'Este backup precisa de uma versão mais nova do Orçamento Rápido',
+    BackupError.invalidFormat => 'Não é um arquivo de backup do Orçamento Rápido',
   };
 
   void _showSnack(String message) {
@@ -146,44 +146,44 @@ final class _BackupScreenState extends ConsumerState<BackupScreen> {
           vertical: AppSpacing.md,
         ),
         children: [
-          Text('Export', style: theme.textTheme.titleLarge),
+          Text('Exportar', style: theme.textTheme.titleLarge),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Creates an encrypted backup of your clients, invoices, '
-            'estimates, expenses and settings. It can only be opened with '
-            'the passphrase you choose here — keep it somewhere safe.',
+            'Cria um backup criptografado dos seus clientes, cobranças, '
+            'orçamentos, despesas e configurações. Só abre com '
+            'a senha que você criar aqui — guarde em lugar seguro.',
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Backup passphrase',
+            label: 'Senha do backup',
             controller: _passphrase,
             obscureText: true,
           ),
           const SizedBox(height: AppSpacing.md),
           VaultTextField(
-            label: 'Confirm passphrase',
+            label: 'Confirmar a senha',
             controller: _confirm,
             obscureText: true,
             errorText: _exportError,
           ),
           const SizedBox(height: AppSpacing.md),
           VaultButton(
-            label: 'Export encrypted backup',
+            label: 'Exportar backup criptografado',
             isLoading: _exporting,
             onPressed: _export,
           ),
           const SizedBox(height: AppSpacing.xl),
-          Text('Restore', style: theme.textTheme.titleLarge),
+          Text('Restaurar', style: theme.textTheme.titleLarge),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Open a .${BackupService.fileExtension} file and either merge it '
-            'into your current data or replace everything with it.',
+            'Abra um arquivo .${BackupService.fileExtension} e mescle com '
+            'os dados atuais ou substitua tudo por ele.',
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: AppSpacing.md),
           VaultButton(
-            label: 'Import backup file',
+            label: 'Importar arquivo de backup',
             variant: VaultButtonVariant.secondary,
             isLoading: _importing,
             onPressed: _import,

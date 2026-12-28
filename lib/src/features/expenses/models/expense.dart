@@ -13,11 +13,11 @@ enum ExpenseCategory {
       .firstWhere((c) => c.name == name, orElse: () => ExpenseCategory.other);
 
   String get label => switch (this) {
-    ExpenseCategory.supplies => 'Supplies',
+    ExpenseCategory.supplies => 'Materiais',
     ExpenseCategory.software => 'Software',
-    ExpenseCategory.travel => 'Travel',
-    ExpenseCategory.fees => 'Fees',
-    ExpenseCategory.other => 'Other',
+    ExpenseCategory.travel => 'Transporte/viagem',
+    ExpenseCategory.fees => 'Taxas',
+    ExpenseCategory.other => 'Outro',
   };
 }
 

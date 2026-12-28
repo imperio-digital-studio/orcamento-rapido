@@ -25,19 +25,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('MAIN APP'), findsNothing);
-    expect(find.text('Invoices that look professional'), findsOneWidget);
+    expect(find.text('Cobranças com cara profissional'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('onboarding-next')));
     await tester.pumpAndSettle();
     expect(
-      find.text('Your business data stays on this device'),
+      find.text('Os dados do seu negócio ficam neste aparelho'),
       findsOneWidget,
     );
 
     await tester.tap(find.byKey(const Key('onboarding-next')));
     await tester.pumpAndSettle();
-    expect(find.text('Get paid'), findsOneWidget);
-    expect(find.text('Get started'), findsOneWidget);
+    expect(find.text('Receba em dia'), findsOneWidget);
+    expect(find.text('Começar'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('onboarding-next')));
     await tester.pumpAndSettle();
@@ -68,6 +68,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('MAIN APP'), findsOneWidget);
-    expect(find.text('Invoices that look professional'), findsNothing);
+    expect(find.text('Cobranças com cara profissional'), findsNothing);
   });
 }

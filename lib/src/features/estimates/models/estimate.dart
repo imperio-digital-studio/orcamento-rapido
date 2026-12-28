@@ -14,10 +14,10 @@ enum EstimateStatus {
       .firstWhere((s) => s.name == name, orElse: () => EstimateStatus.draft);
 
   String get label => switch (this) {
-    EstimateStatus.draft => 'Draft',
-    EstimateStatus.sent => 'Sent',
-    EstimateStatus.accepted => 'Accepted',
-    EstimateStatus.declined => 'Declined',
+    EstimateStatus.draft => 'Rascunho',
+    EstimateStatus.sent => 'Enviado',
+    EstimateStatus.accepted => 'Aceito',
+    EstimateStatus.declined => 'Recusado',
   };
 }
 

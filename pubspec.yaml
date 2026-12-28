@@ -2,7 +2,7 @@ name: orcamento_rapido
 description: "Orçamento Rápido - orçamento em PDF para autônomos, offline, com controle de pago e fiado."
 publish_to: 'none'
 
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.11.1

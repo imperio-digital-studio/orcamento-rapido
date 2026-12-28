@@ -52,7 +52,7 @@ final class BusinessProfile {
   /// PDF template new invoices start with.
   final InvoiceTemplateId defaultTemplate;
 
-  /// Whether PDFs carry the small "Generated with Orçamento Rápido" footer.
+  /// Whether PDFs carry the small "Gerado com o Orçamento Rápido" footer.
   final bool showPdfFooter;
 
   /// Optional business logo (PNG bytes, base64). Empty when unset. Stored

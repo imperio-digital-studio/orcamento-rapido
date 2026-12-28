@@ -7,7 +7,7 @@ import 'package:orcamento_rapido/src/features/invoices/services/invoice_calculat
 /// - **Amount paid** is the exact integer sum of recorded payments.
 /// - **Balance due** = total − paid, never negative. A `paid` invoice always
 ///   has a zero balance, even when it was marked paid manually without
-///   payment records (legacy invoices and the "mark as paid" shortcut).
+///   payment records (legacy invoices and the "marcar como paga" shortcut).
 /// - **Partially paid** = some money received, some still owed, and the
 ///   invoice not yet settled.
 abstract final class PaymentMath {

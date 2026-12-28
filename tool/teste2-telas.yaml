@@ -17,7 +17,8 @@ appId: br.com.imperiodigital.orcamentorapido
     point: "70%,93%" # menu: Clientes
 - assertVisible: "Nenhum cliente ainda"
 - tapOn:
-    point: "90%,93%" # menu: Configuracoes
+    point: "90%,90%" # menu: Configuracoes
+- assertVisible: "Configurações"
 - assertVisible: "Tema"
 - assertVisible: ".*Claro, escuro ou automático.*"
 - scrollUntilVisible:

@@ -10,8 +10,8 @@
 - Moeda padrão: Real (R$)
 - Tema: claro, escuro ou automático
 - Internet/conta: não precisa; dados criptografados só no aparelho
-- Loja/baixar: https://rivaldorafaelrocha-alt.github.io/orcamento-rapido/
-- Código-fonte: https://github.com/rivaldorafaelrocha-alt/orcamento-rapido
+- Loja/baixar: https://imperio-digital-studio.github.io/orcamento-rapido/
+- Código-fonte: https://github.com/imperio-digital-studio/orcamento-rapido
 - Doação (R$5/R$10/R$15 ou outro valor): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 - Licença: MIT; derivado do Ledgerly (Abdullah Malik), com atribuição mantida
 - Google Play: ainda não; distribuição por APK e, em breve, F-Droid

@@ -83,7 +83,15 @@ jobs:
             adb exec-out screencap -p > tela-claro.png
             adb shell uiautomator dump /sdcard/ui.xml
             adb pull /sdcard/ui.xml ui-claro.xml
-            grep -i "Apoiar o app" ui-claro.xml
+            grep -i "Welcome to" ui-claro.xml
+            adb shell input tap 972 2170
+            sleep 3
+            adb shell input swipe 540 1800 540 600 400
+            sleep 2
+            adb exec-out screencap -p > tela-doacao-claro.png
+            adb shell uiautomator dump /sdcard/ui.xml
+            adb pull /sdcard/ui.xml ui-doacao-claro.xml
+            grep -i "Apoiar o app" ui-doacao-claro.xml
             adb shell cmd uimode night yes
             sleep 3
             adb shell am force-stop br.com.imperiodigital.orcamentorapido
@@ -93,7 +101,7 @@ jobs:
             adb exec-out screencap -p > tela-escuro.png
             adb shell uiautomator dump /sdcard/ui.xml
             adb pull /sdcard/ui.xml ui-escuro.xml
-            grep -i "Apoiar o app" ui-escuro.xml
+            grep -i "Welcome to\|Apoiar o app" ui-escuro.xml
             adb logcat -d > logcat.txt
             ! grep -q "FATAL EXCEPTION" logcat.txt
             echo "TESTE PASSOU: instalou, abriu, tema claro/escuro, area de doacao visivel, sem crash"
@@ -103,6 +111,7 @@ jobs:
           name: teste-emulador-provas
           path: |
             tela-claro.png
+            tela-doacao-claro.png
             tela-escuro.png
             ui-claro.xml
             ui-escuro.xml

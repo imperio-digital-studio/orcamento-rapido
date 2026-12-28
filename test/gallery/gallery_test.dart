@@ -83,7 +83,6 @@ void main() {
     }))!;
     storage.store.addAll({
       OnboardingSeenNotifier.storageKey: 'true',
-      updateAutoCheckKey: 'false',
       if (locked) ...{
         lockStorageKey: 'true',
         '${lockStorageKey}_verifier': 'h:right',

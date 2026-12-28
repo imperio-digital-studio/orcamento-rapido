@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:orcamento_rapido/src/core/app_info.dart';
 import 'package:orcamento_rapido/src/core/money/money.dart';
 import 'package:orcamento_rapido/src/core/providers.dart';
+import 'package:orcamento_rapido/src/core/widgets/donation_card.dart';
 import 'package:orcamento_rapido/src/features/invoices/models/invoice_template.dart';
 import 'package:orcamento_rapido/src/features/security/providers/lock_providers.dart';
 import 'package:orcamento_rapido/src/features/settings/models/business_profile.dart';
@@ -300,7 +301,9 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.smd),
+          const SizedBox(height: AppSpacing.lg),
+          const SectionHeader(title: 'Apoiar o app ❤️'),
+          const DonationCard(),
         ],
       ),
     );

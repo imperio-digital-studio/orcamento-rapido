@@ -17,10 +17,10 @@ appId: br.com.imperiodigital.orcamentorapido
 - hideKeyboard
 - scrollUntilVisible:
     element:
-      text: "Adicionar cliente"
+      text: ".*Adicionar cliente.*"
     direction: DOWN
     timeout: 30000
-- tapOn: "Adicionar cliente"
+- tapOn: ".*Adicionar cliente.*"
 - assertVisible: "Teste Império"
 - stopApp
 - launchApp

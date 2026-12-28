@@ -1,4 +1,6 @@
-# Orçamento Rápido — app de orçamento grátis para autônomos (Android)
+# Orçamento Rápido — Império Digital — app de orçamento grátis para autônomos (Android)
+
+![Orçamento Rápido — Império Digital](docs/logo.png)
 
 **Faça orçamento em PDF, mande no WhatsApp e controle quem pagou e quem ficou no fiado. Grátis, sem mensalidade, sem conta e 100% offline.**
 

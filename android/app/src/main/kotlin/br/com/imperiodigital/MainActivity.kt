@@ -1,4 +1,4 @@
-package br.com.orcamentorapido.app
+package br.com.imperiodigital.orcamentorapido
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

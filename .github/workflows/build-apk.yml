@@ -86,7 +86,7 @@ jobs:
             grep -i "Welcome to" ui-claro.xml
             adb shell input tap 972 2170
             sleep 3
-            adb shell input swipe 540 1800 540 600 400
+            for i in 1 2 3 4 5; do adb shell input swipe 540 1800 540 500 300; sleep 1; done
             sleep 2
             adb exec-out screencap -p > tela-doacao-claro.png
             adb shell uiautomator dump /sdcard/ui.xml
@@ -114,6 +114,7 @@ jobs:
             tela-doacao-claro.png
             tela-escuro.png
             ui-claro.xml
+            ui-doacao-claro.xml
             ui-escuro.xml
             logcat.txt
             badging.txt

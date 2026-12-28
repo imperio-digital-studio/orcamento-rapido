@@ -46,7 +46,7 @@ void main() {
       final data = await store.load();
       expect(data.clients, isEmpty);
       expect(data.invoices, isEmpty);
-      expect(data.profile.defaultCurrency, 'USD');
+      expect(data.profile.defaultCurrency, 'BRL');
       expect(file.bytes, isNull, reason: 'load must not write');
     });
 

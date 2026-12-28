@@ -1,6 +1,5 @@
 import 'package:core_lock/core_lock.dart';
 import 'package:core_theme/core_theme.dart';
-import 'package:core_ui/core_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:orcamento_rapido/src/core/providers.dart';

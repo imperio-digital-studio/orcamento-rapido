@@ -84,7 +84,7 @@ void main() {
     }
   });
 
-  test('document title says Estimate, not Invoice', () async {
+  test('document title says Orçamento, not Invoice', () async {
     final doc = EstimatePdfService.buildDocument(
       request(sampleEstimate(InvoiceTemplateId.classic)),
     );
@@ -92,7 +92,7 @@ void main() {
     expectPdfMagic(bytes);
     // The PDF /Title metadata carries the document word.
     final raw = String.fromCharCodes(bytes);
-    expect(raw, contains('Estimate EST-2026-0042'));
+    expect(raw, contains('Orçamento EST-2026-0042'));
     expect(raw, isNot(contains('Invoice EST-2026-0042')));
   });
 

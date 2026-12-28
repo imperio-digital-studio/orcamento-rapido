@@ -82,6 +82,10 @@ void main() {
     expect(find.text('Recebido no mês'), findsOneWidget);
     expect(find.text(r'$100.00'), findsWidgets);
     expect(find.text('Vencidas (0)'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Receita x despesas — últimos 6 meses'),
+      200,
+    );
     expect(find.text('Receita x despesas — últimos 6 meses'), findsOneWidget);
 
     // Recent invoices list shows both invoices with the client name.

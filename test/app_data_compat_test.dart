@@ -121,7 +121,7 @@ void main() {
       expect(data.expenses, isEmpty);
       expect(data.estimates, isEmpty);
       expect(data.recurringTemplates, isEmpty);
-      expect(data.profile.defaultCurrency, 'USD');
+      expect(data.profile.defaultCurrency, 'BRL');
     });
   });
 }

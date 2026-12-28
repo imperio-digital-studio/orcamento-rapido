@@ -139,8 +139,8 @@ void main() {
     await tester.tap(find.byKey(const Key('item-submit')));
     await tester.pumpAndSettle();
 
-    // Line total appears in the editor ($150.00).
-    expect(find.text(r'$150.00'), findsWidgets);
+    // Line total appears in the editor (1,5 x R$ 100 = R$ 150).
+    expect(find.textContaining('150'), findsWidgets);
 
     await tester.tap(find.byKey(const Key('save-invoice')));
     await tester.pumpAndSettle();

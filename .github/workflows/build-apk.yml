@@ -70,11 +70,15 @@ jobs:
           profile: pixel_6
           script: |
             adb install -r "$APK"
+            adb shell pm grant br.com.imperiodigital.orcamentorapido android.permission.POST_NOTIFICATIONS || true
             adb shell pm list packages | grep br.com.imperiodigital.orcamentorapido
             adb shell cmd uimode night no
             adb logcat -c
             adb shell am start -W -n br.com.imperiodigital.orcamentorapido/.MainActivity
             sleep 12
+            adb shell pidof br.com.imperiodigital.orcamentorapido
+            adb shell input tap 975 230
+            sleep 5
             adb shell pidof br.com.imperiodigital.orcamentorapido
             adb exec-out screencap -p > tela-claro.png
             adb shell uiautomator dump /sdcard/ui.xml

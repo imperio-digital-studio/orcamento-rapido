@@ -85,3 +85,7 @@ Para estudar o que funciona e melhorar a copy com dado real, sem rastreador inva
 - Cliques no botão da loja (GitHub Pages) quando houver medição simples e respeitosa
 - Antes/depois de cada mudança de texto: anotar data da mudança, texto usado e doações nos 14 dias seguintes
 - Nunca inventar prova social: só citar número real de doadores/valor quando existir e puder ser conferido
+
+---
+
+© 2026 Império Digital. Todos os direitos reservados sobre a marca, nome e logo Império Digital e sobre os textos/imagens próprios do estúdio. O código-fonte segue aberto sob a licença indicada neste repositório (veja LICENSE e NOTICE.md), com as atribuições dos autores originais mantidas.

@@ -1,0 +1,1 @@
+Primeira versão do Orçamento Rápido: orçamentos em PDF, clientes, pago/fiado, Real (R$) e app 100% offline.

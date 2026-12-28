@@ -1,0 +1,96 @@
+name: orcamento_rapido
+description: "Orçamento Rápido - orçamento em PDF para autônomos, offline, com controle de pago e fiado."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.5.1
+  package_info_plus: ^8.0.0
+  go_router: ^14.2.0
+  fl_chart: ^1.2.0
+  uuid: ^4.5.3
+  intl: ^0.20.3
+  pdf: ^3.12.0
+  printing: ^5.14.3
+  path_provider: ^2.1.6
+  flutter_secure_storage: ^9.2.2
+  local_auth: ^2.3.0
+  image_picker: ^1.1.2
+  image: ^4.3.0
+  share_plus: ^10.1.4
+  file_picker: ^10.1.9
+  core_crypto:
+    git:
+      url: https://github.com/MalicKAbdullah/secure-suite-core.git
+      path: core_crypto
+      ref: 998ba08d7bc16c51fa8a2b4d988aaa4fe46b6b31
+  core_storage:
+    git:
+      url: https://github.com/MalicKAbdullah/secure-suite-core.git
+      path: core_storage
+      ref: 998ba08d7bc16c51fa8a2b4d988aaa4fe46b6b31
+  core_theme:
+    git:
+      url: https://github.com/MalicKAbdullah/secure-suite-core.git
+      path: core_theme
+      ref: 998ba08d7bc16c51fa8a2b4d988aaa4fe46b6b31
+  core_ui:
+    git:
+      url: https://github.com/MalicKAbdullah/secure-suite-core.git
+      path: core_ui
+      ref: 998ba08d7bc16c51fa8a2b4d988aaa4fe46b6b31
+  core_backup:
+    git:
+      url: https://github.com/MalicKAbdullah/secure-suite-core.git
+      path: core_backup
+      ref: 998ba08d7bc16c51fa8a2b4d988aaa4fe46b6b31
+  core_lock:
+    git:
+      url: https://github.com/MalicKAbdullah/secure-suite-core.git
+      path: core_lock
+      ref: 998ba08d7bc16c51fa8a2b4d988aaa4fe46b6b31
+  core_notify:
+    git:
+      url: https://github.com/MalicKAbdullah/secure-suite-core.git
+      path: core_notify
+      ref: 998ba08d7bc16c51fa8a2b4d988aaa4fe46b6b31
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences: ^2.3.0
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.6
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#16A34A"
+  adaptive_icon_foreground: assets/icon/icon_foreground.png
+  adaptive_icon_monochrome: assets/icon/icon_monochrome.png
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#F6F7F9"
+  color_dark: "#0A0C10"
+  image: assets/brand/splash-tile.png
+  android_12:
+    image: assets/icon/icon_foreground.png
+    icon_background_color: "#16A34A"
+    icon_background_color_dark: "#16A34A"
+    color: "#F6F7F9"
+    color_dark: "#0A0C10"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/

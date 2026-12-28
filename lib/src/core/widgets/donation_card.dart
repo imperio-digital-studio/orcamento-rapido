@@ -40,16 +40,17 @@ class DonationCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'O Orçamento Rápido é grátis e sem propaganda. '
-              'Uma doação de R\$5, R\$10 ou R\$15 mantém o projeto vivo '
-              'para autônomos. Nenhuma função fica travada: doar é só se quiser.',
+              'Você usa grátis, sem propaganda e sem mensalidade. '
+              'Se o app te ajuda a fechar serviço, apoie com R\$5, R\$10 ou R\$15 '
+              'e mantenha ele grátis para outros autônomos. '
+              'Nenhuma função fica travada: doar é só se quiser. Obrigado!',
               style: TextStyle(color: scheme.onPrimaryContainer),
             ),
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: openDonationPage,
               icon: const Icon(Icons.volunteer_activism),
-              label: const Text('Doar agora'),
+              label: const Text('Apoiar agora'),
             ),
           ],
         ),

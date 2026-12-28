@@ -121,17 +121,6 @@ final class _DashboardBody extends ConsumerWidget {
         child: Column(
           children: [
             Expanded(child: _EmptyDashboard(needsProfile: needsProfile)),
-            // Área fixa de doação também na primeira tela (padrão
-            // Império Digital: botão + QR Code, sem travar função).
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.gutter,
-                0,
-                AppSpacing.gutter,
-                AppSpacing.lg,
-              ),
-              child: const DonationCard(),
-            ),
           ],
         ),
       );

@@ -125,17 +125,20 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: orcamento-rapido-apk-e-log
-      - name: Publicar APK na Release v1.0.2
+      - name: Publicar APK na Release (so apos teste em emulador verde)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//;s/+.*//')
           APK=$(find . -name 'app-release.apk' | head -1)
-          cp "$APK" orcamento-rapido-v1.0.2.apk
-          gh release view v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create v1.0.2 --repo "$GITHUB_REPOSITORY" \
-              --title "Orçamento Rápido 1.0.2 — Império Digital" \
-              --notes "Tradução completa para português (pt-BR): todas as telas, menus, botões, diálogos, PDF do orçamento/cobrança, extrato, CSV e notificações em português, com datas em pt-BR. Testado em emulador Android no GitHub Actions antes de publicar: instala, abre, ícone, tema claro/escuro e área de doação conferidos, sem crash."
-          gh release upload v1.0.2 orcamento-rapido-v1.0.2.apk --repo "$GITHUB_REPOSITORY" --clobber
+          cp "$APK" "orcamento-rapido-v${VERSION}.apk"
+          NOTES="Orçamento Rápido v${VERSION}: fazer orçamento em PDF grátis para autônomo e MEI, mandar no WhatsApp, fatura, pago e fiado, offline. Testado em emulador Android (instala, abre, tema claro/escuro, área de doação com botão e QR Code) antes de publicar. Loja: https://imperio-digital-studio.github.io/orcamento-rapido/"
+          gh release view "v${VERSION}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "v${VERSION}" --repo "$GITHUB_REPOSITORY" \
+              --title "Orçamento Rápido v${VERSION} — Império Digital" --notes "$NOTES"
+          gh release upload "v${VERSION}" "orcamento-rapido-v${VERSION}.apk" --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/v${VERSION}" >> "$GITHUB_STEP_SUMMARY"

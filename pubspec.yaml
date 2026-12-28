@@ -1,8 +1,8 @@
 name: orcamento_rapido
-description: "Orçamento Rápido - orçamento em PDF para autônomos, offline, com controle de pago e fiado."
+description: "Orçamento Rápido: fazer orçamento em PDF grátis para autônomo e MEI, mandar no WhatsApp, controlar pago e fiado, offline."
 publish_to: 'none'
 
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: ^3.11.1
@@ -27,6 +27,7 @@ dependencies:
   image: 4.8.0
   share_plus: ^10.1.4
   url_launcher: ^6.3.1
+  qr_flutter: ^4.1.0
   file_picker: ^10.1.9
   core_crypto:
     git:
@@ -95,3 +96,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/
+

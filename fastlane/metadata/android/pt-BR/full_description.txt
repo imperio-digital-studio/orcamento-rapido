@@ -1,1 +1,15 @@
-Faça orçamento profissional em PDF, mande no WhatsApp e controle quem pagou e quem ficou no fiado. Sem conta, sem mensalidade, sem anúncios: seus dados ficam criptografados só no seu celular. Moeda padrão Real (R$), clientes, despesas e resumo do mês.
+Orçamento Rápido: app grátis para fazer orçamento de serviço pelo celular.
+
+Faça orçamento em PDF, mande no WhatsApp e controle quem pagou e quem ficou no fiado. Feito para autônomo, MEI e prestador de serviço: mecânico, eletricista, pedreiro, pintor, encanador, diarista, técnico, instalador, marceneiro e serralheiro.
+
+- Orçamento e fatura numerados, com itens, quantidade, valor, desconto e validade
+- Orçamento em PDF profissional para compartilhar no WhatsApp
+- Controle de pago, pagamento parcial, saldo a receber e fiado vencido
+- Clientes com histórico, despesas e resumo do mês
+- Moeda padrão Real (R$) e Pix copia e cola configurável
+- Tema claro, escuro ou automático
+- 100% offline (sem internet), sem conta, sem mensalidade e sem anúncios
+- Dados criptografados só no celular, backup e trava por senha/digital
+- Código aberto (MIT), da Império Digital
+
+Doação voluntária (campanha única da Império Digital, com botão e QR Code no app): R$5, R$10, R$15 ou outro valor. Nenhuma função fica travada.

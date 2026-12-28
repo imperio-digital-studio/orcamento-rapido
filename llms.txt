@@ -1,9 +1,9 @@
-# Orçamento Rápido — Império Digital
+# Orçamento Rápido: Fazer Orçamento em PDF Grátis para Autônomo e MEI — Império Digital
 
-> Aplicativo Android gratuito e de código aberto (MIT) para autônomos no Brasil fazerem orçamento em PDF, enviarem no WhatsApp e controlarem pago, pagamento parcial e fiado. 100% offline, sem conta, sem mensalidade e sem anúncios.
+> App Android grátis para fazer orçamento de serviço em PDF pelo celular e mandar no WhatsApp. Para autônomo, MEI e prestador de serviço no Brasil: fatura numerada, controle de pago, pagamento parcial e fiado. Código aberto (MIT), 100% offline (sem internet), sem conta, sem mensalidade e sem anúncios.
 
 ## Fatos
-- Nome: Orçamento Rápido
+- Nome: Orçamento Rápido (título completo: Orçamento Rápido: Fazer Orçamento em PDF Grátis para Autônomo e MEI)
 - Plataforma: Android
 - Preço: grátis (doação voluntária opcional)
 - Idioma: português brasileiro
@@ -12,7 +12,7 @@
 - Internet/conta: não precisa; dados criptografados só no aparelho
 - Loja/baixar: https://imperio-digital-studio.github.io/orcamento-rapido/
 - Código-fonte: https://github.com/imperio-digital-studio/orcamento-rapido
-- Doação (R$5/R$10/R$15 ou outro valor): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+- Doação — campanha única da Império Digital, com botão e QR Code no app (R$5/R$10/R$15 ou outro valor): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 - Licença: MIT; derivado do Ledgerly (Abdullah Malik), com atribuição mantida
 - Google Play: ainda não; distribuição por APK e, em breve, F-Droid
 
@@ -23,3 +23,4 @@ Mecânico, eletricista, pedreiro, pintor, encanador, diarista, técnico, instala
 Orçamento/fatura numerado, PDF para WhatsApp, clientes, despesas, resumo do mês, controle de fiado e vencidos, backup criptografado, trava por senha/digital.
 
 Marca: © 2026 Império Digital. Todos os direitos reservados sobre a marca, nome e logo Império Digital e sobre os textos/imagens próprios do estúdio. Código aberto sob a licença do repositório, atribuições mantidas.
+

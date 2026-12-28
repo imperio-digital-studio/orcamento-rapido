@@ -1,8 +1,10 @@
-# Orçamento Rápido — Império Digital — app de orçamento grátis para autônomos (Android)
+# Orçamento Rápido: Fazer Orçamento em PDF Grátis para Autônomo e MEI — Império Digital (Android)
+
+## Orçamento de serviço pelo celular: PDF no WhatsApp, fatura, pago e fiado, offline e sem mensalidade
 
 ![Orçamento Rápido — Império Digital](docs/logo.png)
 
-**Faça orçamento em PDF, mande no WhatsApp e controle quem pagou e quem ficou no fiado. Grátis, sem mensalidade, sem conta e 100% offline.**
+**App grátis para fazer orçamento de serviço: orçamento em PDF para mandar no WhatsApp, fatura numerada e controle de quem pagou e quem ficou no fiado. Para autônomo, MEI e prestador de serviço. Sem mensalidade, sem conta e 100% offline (sem internet).**
 
 O Orçamento Rápido é um aplicativo Android gratuito e de código aberto para autônomos e pequenos negócios no Brasil que precisam enviar orçamento profissional pelo celular: mecânico, eletricista, pedreiro, pintor, encanador, diarista, técnico de refrigeração, instalador, marceneiro, serralheiro, chaveiro, prestador de serviço e MEI.
 
@@ -73,12 +75,12 @@ Este projeto é uma reescrita em português brasileiro do [Ledgerly](https://git
 
 O APK é compilado de graça no GitHub Actions (aba Actions). Local: Flutter 3.41.3, `flutter pub get`, `flutter build apk --release`.
 
-Palavras-chave: app de orçamento grátis, orçamento PDF WhatsApp, Pix copia e cola, controle de fiado, orçamento para autônomo, orçamento para MEI, fatura PDF Android, aplicativo offline código aberto, F-Droid.
+Palavras-chave: fazer orçamento, orçamento rápido, orçamento em PDF, orçamento grátis, orçamento para autônomo, orçamento para MEI, orçamento de serviço, prestador de serviço, mandar orçamento no WhatsApp, gerador de orçamento, fatura em PDF, Pix copia e cola, controle de fiado, app offline sem internet, código aberto, F-Droid. Pesquisa das palavras: [docs/nome-palavras-buscadas.md](docs/nome-palavras-buscadas.md).
 
 
-## Doação: campanha própria e medição (Império Digital)
+## Doação: campanha única da Império Digital
 
-Regra da Império Digital: **cada app tem sua campanha de doação própria**. A deste app é a campanha do Orçamento Rápido na Doativa, linkada na área "Apoiar o app ❤️" dentro do app (tela inicial e Configurações) e nesta página.
+Regra da Império Digital: **uma campanha única de doação para todos os apps** — "Ajude a manter a Império Digital — apps grátis para o Brasil". Ela aparece com botão e QR Code na área "Apoiar o app ❤️" dentro do app (tela inicial e Configurações) e nesta página: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 
 Para estudar o que funciona e melhorar a copy com dado real, sem rastreador invasivo no app (requisito F-Droid), medir fora do app:
 - Visitas e doações da campanha na Doativa (valor, data, quantidade)
@@ -89,3 +91,4 @@ Para estudar o que funciona e melhorar a copy com dado real, sem rastreador inva
 ---
 
 © 2026 Império Digital. Todos os direitos reservados sobre a marca, nome e logo Império Digital e sobre os textos/imagens próprios do estúdio. O código-fonte segue aberto sob a licença indicada neste repositório (veja LICENSE e NOTICE.md), com as atribuições dos autores originais mantidas.
+

@@ -1,22 +1,65 @@
-# Orçamento Rápido
+# Orçamento Rápido — app de orçamento grátis para autônomos (Android)
 
-**Orçamento em PDF no WhatsApp, em 1 minuto.**
+**Faça orçamento em PDF, mande no WhatsApp e controle quem pagou e quem ficou no fiado. Grátis, sem mensalidade, sem conta e 100% offline.**
 
-App Android gratuito e de código aberto para autônomos e pequenos negócios no Brasil:
+O Orçamento Rápido é um aplicativo Android gratuito e de código aberto para autônomos e pequenos negócios no Brasil que precisam enviar orçamento profissional pelo celular: mecânico, eletricista, pedreiro, pintor, encanador, diarista, técnico de refrigeração, instalador, marceneiro, serralheiro, chaveiro, prestador de serviço e MEI.
 
-- Orçamentos e faturas numerados, com itens, desconto e validade
-- PDF profissional para compartilhar (WhatsApp e outros apps)
-- Controle de quem pagou, pagamento parcial e quem ficou no fiado
-- Clientes, despesas e resumo do mês
-- Moeda padrão: Real (R$)
-- Tema claro, escuro ou automático (segue o celular), troca fácil nas Configurações
-- 100% offline, sem conta, sem anúncios; dados criptografados só no aparelho
+- **Loja / baixar:** https://rivaldorafaelrocha-alt.github.io/orcamento-rapido/
+- **Código-fonte:** https://github.com/rivaldorafaelrocha-alt/orcamento-rapido
+- **Apoiar com doação (R$ 5, R$ 10, R$ 15 ou outro valor):** https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+- **Licença:** MIT (código aberto)
+- **Preço:** grátis, sem anúncios e sem função travada atrás de pagamento
 
-## Doação
+## O que o app faz
 
-O app é grátis e nenhuma função fica travada atrás de pagamento. Se ele te ajuda a vender, considere apoiar o projeto com uma doação de qualquer valor pelo Pix (chave a ser publicada aqui pelo mantenedor). Obrigado!
+- Orçamento e fatura numerados, com itens, quantidade, valor, desconto e validade
+- Orçamento em PDF profissional para compartilhar no WhatsApp e outros apps
+- Controle de pago, pagamento parcial, saldo a receber e fiado vencido
+- Lista de clientes com histórico
+- Despesas e resumo do mês (recebido, a receber, no fiado)
+- Moeda padrão Real (R$), com outras moedas disponíveis
+- Tema claro, escuro ou automático (segue o celular)
+- Backup criptografado e trava por senha/digital
+- 100% offline: nenhum dado sai do aparelho, sem conta e sem servidor
 
-> A chave Pix de doação **não** fica no código-fonte. O campo de chave Pix do app é configurado por cada usuário para receber os pagamentos dos próprios clientes.
+## Para quem é
+
+Autônomo e MEI que hoje manda orçamento escrito no WhatsApp ou no papel e quer passar profissionalismo sem pagar mensalidade de sistema: oficina mecânica, elétrica, construção e reformas, limpeza/diarista, assistência técnica, instalação e manutenção em geral.
+
+## Como baixar e instalar
+
+1. Abra a loja do app: https://rivaldorafaelrocha-alt.github.io/orcamento-rapido/
+2. Baixe o APK mais recente (compilado no GitHub Actions a partir deste código)
+3. Instale no Android (o celular pode pedir permissão para instalar de fora da Play Store)
+
+Em breve também no F-Droid. O app não está na Google Play por enquanto.
+
+## Pix copia e cola
+
+O campo de chave Pix é configurado por cada usuário no próprio aparelho, para receber dos próprios clientes. Nenhuma chave Pix fica no código-fonte.
+
+## Perguntas frequentes
+
+**O Orçamento Rápido é grátis mesmo?**
+Sim. Grátis, sem mensalidade, sem anúncios e sem função travada. Quem quiser pode apoiar com doação voluntária.
+
+**Precisa de internet ou conta?**
+Não. O app é 100% offline, sem cadastro e sem servidor. Os dados ficam criptografados só no celular.
+
+**Serve para mandar orçamento no WhatsApp?**
+Sim. O app gera o PDF do orçamento e compartilha direto para o WhatsApp e outros aplicativos.
+
+**Controla fiado e quem já pagou?**
+Sim: pago, pagamento parcial, saldo a receber e vencidos, por cliente.
+
+**Tem tema escuro?**
+Tem tema claro, escuro e automático (segue o tema do celular), com troca fácil nas Configurações.
+
+**É código aberto?**
+Sim, licença MIT. Qualquer pessoa pode conferir o código, compilar e melhorar.
+
+**Como apoio o projeto?**
+Com doação de R$ 5, R$ 10, R$ 15 ou outro valor na campanha: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 
 ## Licença e créditos
 
@@ -26,4 +69,6 @@ Este projeto é uma reescrita em português brasileiro do [Ledgerly](https://git
 
 ## Compilar
 
-O APK é compilado de graça no GitHub Actions (aba Actions deste repositório). Para compilar localmente: Flutter 3.41.3, `flutter pub get`, `flutter build apk --release`.
+O APK é compilado de graça no GitHub Actions (aba Actions). Local: Flutter 3.41.3, `flutter pub get`, `flutter build apk --release`.
+
+Palavras-chave: app de orçamento grátis, orçamento PDF WhatsApp, Pix copia e cola, controle de fiado, orçamento para autônomo, orçamento para MEI, fatura PDF Android, aplicativo offline código aberto, F-Droid.

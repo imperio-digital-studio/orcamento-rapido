@@ -2,7 +2,7 @@ name: orcamento_rapido
 description: "Orçamento Rápido: fazer orçamento em PDF grátis para autônomo e MEI, mandar no WhatsApp, controlar pago e fiado, offline."
 publish_to: 'none'
 
-version: 1.0.3+4
+version: 1.0.4+5
 
 environment:
   sdk: ^3.11.1

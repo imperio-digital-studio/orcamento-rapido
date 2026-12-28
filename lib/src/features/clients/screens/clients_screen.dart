@@ -30,6 +30,7 @@ final class _ClientsScreenState extends ConsumerState<ClientsScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Clientes')),
       floatingActionButton: FloatingActionButton(
+        tooltip: 'Novo cliente',
         onPressed: () => context.go('/clients/new'),
         child: const Icon(Icons.person_add_alt),
       ),

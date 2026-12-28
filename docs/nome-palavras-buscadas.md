@@ -64,3 +64,21 @@ Palavras e frases que se repetem em quase todos os resultados:
   nome; a palavra fica registrada aqui para uma futura função de recibo.
 - Slug do repositório (`orcamento-rapido`) e `applicationId`
   (`br.com.imperiodigital.orcamentorapido`) **não mudam**.
+
+## Conferência do refazer no padrão novo (28/12/2026)
+
+Buscas reais refeitas nesta rodada (`app orçamento grátis autônomo gerar
+orçamento PDF WhatsApp Google Play` e `"orçamento rápido" app autônomo
+prestador de serviço`). Títulos que apareceram: "Meu Orçamento",
+"OrçaFácil: Orçamento Serviços", "OrçaPDF - Orçamento em PDF",
+"Orçamento Perfeito", "Fazer Orçamento PDF + Gestão",
+"OrçamentoZap: Orçamento Rápido", "ServiPro: Orçamento de Serviço",
+"Orçamento Fácil e Fatura PDF" e "Orçamento e Ordem de Serviço".
+Frases repetidas nas descrições: orçamento em PDF, mandar no WhatsApp,
+grátis, sem internet/offline, sem cadastro, autônomo, MEI, prestador de
+serviço, recibo/fatura, pelo celular, em poucos minutos.
+
+Decisão mantida: **Orçamento Rápido** (palavra central buscada
+"orçamento" + "rápido", frase genérica; nenhum nome/marca de concorrente
+usado). As demais palavras seguem no título completo, subtítulo, loja,
+README, `llms.txt` e fastlane, em texto simples para leigo.

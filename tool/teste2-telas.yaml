@@ -1,0 +1,34 @@
+# TESTE 2 — Clica nas telas principais (Maestro, grátis/open source)
+# Pega: botão que trava, tela em branco, texto em inglês, doação sumida.
+# Textos reais do app em pt-BR (primeira abertura mostra "Pular").
+appId: br.com.imperiodigital.orcamentorapido
+---
+- launchApp
+- assertVisible: "Pular"
+- tapOn: "Pular"
+- assertVisible: "Bem-vindo ao Orçamento Rápido"
+- scrollUntilVisible:
+    element:
+      text: "Apoiar agora"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "Apoiar agora"
+- assertVisible: ".*QR Code.*"
+- tapOn: "Cobranças"
+- assertVisible: "Nenhuma cobrança ainda"
+- tapOn: "Despesas"
+- assertVisible: "Nenhuma despesa ainda"
+- tapOn: "Clientes"
+- assertVisible: "Nenhum cliente ainda"
+- tapOn: "Configurações"
+- assertVisible: "Tema"
+- assertVisible: ".*Claro, escuro ou automático.*"
+- scrollUntilVisible:
+    element:
+      text: "Apoiar agora"
+    direction: DOWN
+    timeout: 60000
+- assertVisible: "Apoiar agora"
+- assertVisible: ".*Império Digital.*"
+- tapOn: "Início"
+- assertVisible: "Início"

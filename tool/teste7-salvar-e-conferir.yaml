@@ -1,0 +1,27 @@
+# TESTE 7 — Salvar, fechar e conferir o dado (Maestro)
+# Pega o pior defeito: cadastra um cliente, fecha o app e perde tudo.
+# Fluxo real: Pular a apresentação, Clientes, botão "Novo cliente",
+# nome, "Adicionar cliente"; fecha, reabre e o cliente continua lá.
+appId: br.com.imperiodigital.orcamentorapido
+---
+- launchApp:
+    clearState: true
+- tapOn: "Pular"
+- tapOn: "Clientes"
+- assertVisible: "Nenhum cliente ainda"
+- tapOn: "Novo cliente"
+- assertVisible: "Novo cliente"
+- tapOn: "Nome"
+- inputText: "Teste Império"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      text: "Adicionar cliente"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Adicionar cliente"
+- assertVisible: "Teste Império"
+- stopApp
+- launchApp
+- tapOn: "Clientes"
+- assertVisible: "Teste Império"

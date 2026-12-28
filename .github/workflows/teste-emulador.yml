@@ -1,0 +1,93 @@
+name: Teste no emulador (Orçamento Rápido)
+
+# Esteira Império Digital: DEZ testes diferentes na mesma sessão do
+# emulador (tool/teste1..teste10, ferramentas adb/aapt/Maestro/monkey).
+# A Release só sai depois deste workflow verde (ver build-apk.yml,
+# que só roda via workflow_run com conclusion success).
+# Sem os 10 testes verdes, sem download novo.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/teste-emulador.yml'
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'tool/**'
+      - 'test/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-emulador
+  cancel-in-progress: true
+
+jobs:
+  emulador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Analise estatica e testes unitarios
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test
+      - name: Compilar APK release
+        run: flutter build apk --release
+      - name: Conferir icone, nome e versao no APK
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort | tail -1)
+          "$AAPT" dump badging "$APK" | grep -E "package:|application-label:|application:" | tee badging.txt
+          grep -q "application-label:'Orçamento Rápido'" badging.txt
+          grep -qE "application: label='Orçamento Rápido' icon='[^']+'" badging.txt
+          grep -q "versionName='1.0.4'" badging.txt
+      - name: Ligar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Dez testes no emulador (esteira Império Digital)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            mkdir -p screenshots
+            APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido NOME='Orçamento Rápido' bash tool/teste1-abre-instala.sh
+            curl -Ls "https://get.maestro.mobile.dev" | bash
+            export PATH="$PATH:$HOME/.maestro/bin"
+            maestro test tool/teste2-telas.yaml
+            PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste3-tema-reabrir.sh
+            PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste4-celular-fraco.sh
+            PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste5-tela-pequena-letra-grande.sh
+            PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste6-sem-internet.sh
+            maestro test tool/teste7-salvar-e-conferir.yaml
+            APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido PERMISSOES_PERMITIDAS='POST_NOTIFICATIONS' bash tool/teste8-permissoes.sh
+            APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste9-abertura-e-tamanho.sh
+            APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste10-atualiza-e-volta.sh
+            echo "DEZ-TESTES-OK" | tee resultado.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prova-teste-emulador
+          path: |
+            badging.txt
+            resultado.txt
+            screenshots/**
+          if-no-files-found: ignore

@@ -1,15 +1,32 @@
-name: Compilar e testar APK
+name: Compilar e publicar APK (Orçamento Rápido)
+
+# Publicação travada na esteira: este workflow SÓ roda quando o
+# "Teste no emulador (Orçamento Rápido)" termina verde nos 10 testes
+# (workflow_run + conclusion success), compilando exatamente o commit
+# que passou no teste. Sem verde, sem Release nova.
+
 on:
-  push:
+  workflow_run:
+    workflows: ["Teste no emulador (Orçamento Rápido)"]
+    types: [completed]
     branches: [main]
-  workflow_dispatch:
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
 permissions:
   contents: write
+
 jobs:
-  build:
+  release:
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,7 +37,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Compilar APK
+      - name: Compilar APK release
         run: |
           set -o pipefail
           flutter build apk --release -v 2>&1 | tee build.log
@@ -38,105 +55,13 @@ jobs:
             build/app/outputs/flutter-apk/app-release.apk
             build.log
           if-no-files-found: ignore
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: orcamento-rapido-apk-e-log
-      - name: Conferir icone no APK
-        run: |
-          APK=$(find . -name 'app-release.apk' | head -1)
-          echo "APK=$APK" >> "$GITHUB_ENV"
-          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)
-          "$AAPT" dump badging "$APK" | tee badging.txt
-          grep -q "application: label='Orçamento Rápido'" badging.txt
-          ICON=$(grep -o "icon='[^']*'" badging.txt | head -1 | cut -d"'" -f2)
-          echo "icone: $ICON"
-          test -n "$ICON"
-          unzip -l "$APK" | grep -F "$ICON"
-          "$AAPT" dump xmltree "$APK" AndroidManifest.xml | grep -A2 -i "MainActivity"
-      - name: Habilitar KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Testar no emulador (instala, abre, tema, doacao)
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          profile: pixel_6
-          script: |
-            adb install -r "$APK"
-            adb shell pm grant br.com.imperiodigital.orcamentorapido android.permission.POST_NOTIFICATIONS || true
-            adb shell pm list packages | grep br.com.imperiodigital.orcamentorapido
-            adb shell cmd uimode night no
-            adb logcat -c
-            adb shell am start -W -n br.com.imperiodigital.orcamentorapido/.MainActivity
-            sleep 12
-            adb shell pidof br.com.imperiodigital.orcamentorapido
-            adb shell input tap 975 230
-            sleep 5
-            adb shell pidof br.com.imperiodigital.orcamentorapido
-            adb exec-out screencap -p > tela-claro.png
-            adb shell uiautomator dump /sdcard/ui.xml
-            adb pull /sdcard/ui.xml ui-claro.xml
-            grep -i "Bem-vindo ao Orçamento Rápido" ui-claro.xml
-            ! grep -i "Welcome to" ui-claro.xml
-            adb shell input tap 972 2170
-            sleep 3
-            for i in 1 2 3 4 5; do adb shell input swipe 540 1800 540 500 300; sleep 1; done
-            sleep 2
-            adb exec-out screencap -p > tela-doacao-claro.png
-            adb shell uiautomator dump /sdcard/ui.xml
-            adb pull /sdcard/ui.xml ui-doacao-claro.xml
-            grep -i "Apoiar o app" ui-doacao-claro.xml
-            adb shell cmd uimode night yes
-            sleep 3
-            adb shell am force-stop br.com.imperiodigital.orcamentorapido
-            adb shell am start -W -n br.com.imperiodigital.orcamentorapido/.MainActivity
-            sleep 12
-            adb shell pidof br.com.imperiodigital.orcamentorapido
-            adb exec-out screencap -p > tela-escuro.png
-            adb shell uiautomator dump /sdcard/ui.xml
-            adb pull /sdcard/ui.xml ui-escuro.xml
-            grep -i "Bem-vindo ao\|Apoiar o app" ui-escuro.xml
-            adb logcat -d > logcat.txt
-            ! grep -q "FATAL EXCEPTION" logcat.txt
-            echo "TESTE PASSOU: instalou, abriu, tema claro/escuro, area de doacao visivel, sem crash"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: teste-emulador-provas
-          path: |
-            tela-claro.png
-            tela-doacao-claro.png
-            tela-escuro.png
-            ui-claro.xml
-            ui-doacao-claro.xml
-            ui-escuro.xml
-            logcat.txt
-            badging.txt
-          if-no-files-found: ignore
-  release:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: orcamento-rapido-apk-e-log
-      - name: Publicar APK na Release (so apos teste em emulador verde)
+      - name: Publicar APK na Release (so apos os 10 testes verdes)
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//;s/+.*//')
-          APK=$(find . -name 'app-release.apk' | head -1)
-          cp "$APK" "orcamento-rapido-v${VERSION}.apk"
-          NOTES="Orçamento Rápido v${VERSION}: fazer orçamento em PDF grátis para autônomo e MEI, mandar no WhatsApp, fatura, pago e fiado, offline. Testado em emulador Android (instala, abre, tema claro/escuro, área de doação com botão e QR Code) antes de publicar. Loja: https://imperio-digital-studio.github.io/orcamento-rapido/"
+          cp build/app/outputs/flutter-apk/app-release.apk "orcamento-rapido-v${VERSION}.apk"
+          NOTES="Orçamento Rápido v${VERSION} — Império Digital. App grátis para fazer orçamento de serviço em PDF pelo celular e mandar no WhatsApp: para autônomo, MEI e prestador de serviço, com fatura, controle de quem pagou e quem ficou no fiado, tema claro e escuro, sem mensalidade, sem conta e sem internet. Área de doação voluntária com botão e QR Code da campanha única da Império Digital (nenhuma função travada). Antes de publicar, passou nos 10 testes da esteira em emulador Android: instala e abre, clica nas telas, tema claro/escuro, celular fraco, tela pequena com letra grande, sem internet, salvar e conferir, permissões, tempo de abertura e atualização por cima. Loja: https://imperio-digital-studio.github.io/orcamento-rapido/ Apoiar: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
           gh release view "v${VERSION}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "v${VERSION}" --repo "$GITHUB_REPOSITORY" \
               --title "Orçamento Rápido v${VERSION} — Império Digital" --notes "$NOTES"

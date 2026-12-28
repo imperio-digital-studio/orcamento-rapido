@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:orcamento_rapido/src/core/data/app_data.dart';
 import 'package:orcamento_rapido/src/core/providers.dart';
 import 'package:orcamento_rapido/src/core/widgets/amount_text.dart';
+import 'package:orcamento_rapido/src/core/widgets/donation_card.dart';
 import 'package:orcamento_rapido/src/core/widgets/async_view.dart';
 import 'package:orcamento_rapido/src/features/dashboard/dashboard_providers.dart';
 import 'package:orcamento_rapido/src/features/dashboard/services/dashboard_stats.dart';
@@ -155,6 +156,8 @@ final class _DashboardBody extends ConsumerWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
+        const SizedBox(height: AppSpacing.lg),
+        const DonationCard(),
         const SizedBox(height: AppSpacing.lg),
         HeroMetricCard(
           label: 'Outstanding',

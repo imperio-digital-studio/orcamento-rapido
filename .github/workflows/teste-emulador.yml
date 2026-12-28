@@ -71,13 +71,12 @@ jobs:
             mkdir -p screenshots
             APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido NOME='Orçamento Rápido' bash tool/teste1-abre-instala.sh
             curl -Ls "https://get.maestro.mobile.dev" | bash
-            export PATH="$PATH:$HOME/.maestro/bin"
-            maestro test tool/teste2-telas.yaml
+            "$HOME/.maestro/bin/maestro" test tool/teste2-telas.yaml
             PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste3-tema-reabrir.sh
             PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste4-celular-fraco.sh
             PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste5-tela-pequena-letra-grande.sh
             PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste6-sem-internet.sh
-            maestro test tool/teste7-salvar-e-conferir.yaml
+            "$HOME/.maestro/bin/maestro" test tool/teste7-salvar-e-conferir.yaml
             APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido PERMISSOES_PERMITIDAS='POST_NOTIFICATIONS' bash tool/teste8-permissoes.sh
             APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste9-abertura-e-tamanho.sh
             APK=build/app/outputs/flutter-apk/app-release.apk PACOTE=br.com.imperiodigital.orcamentorapido bash tool/teste10-atualiza-e-volta.sh

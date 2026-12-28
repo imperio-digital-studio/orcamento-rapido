@@ -9,6 +9,7 @@ App Android gratuito e de código aberto para autônomos e pequenos negócios no
 - Controle de quem pagou, pagamento parcial e quem ficou no fiado
 - Clientes, despesas e resumo do mês
 - Moeda padrão: Real (R$)
+- Tema claro, escuro ou automático (segue o celular), troca fácil nas Configurações
 - 100% offline, sem conta, sem anúncios; dados criptografados só no aparelho
 
 ## Doação

@@ -137,9 +137,17 @@ final class _ClientEditorScreenState extends ConsumerState<ClientEditorScreen> {
             hint: 'Prefere cobrança no fim do mês',
           ),
           const SizedBox(height: AppSpacing.lg),
-          VaultButton(
+          Semantics(
+            button: true,
             label: existing == null ? 'Adicionar cliente' : 'Salvar alterações',
-            onPressed: () => _save(existing),
+            child: ExcludeSemantics(
+              child: VaultButton(
+                label: existing == null
+                    ? 'Adicionar cliente'
+                    : 'Salvar alterações',
+                onPressed: () => _save(existing),
+              ),
+            ),
           ),
         ],
       ),

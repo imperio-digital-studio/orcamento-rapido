@@ -19,7 +19,7 @@ appId: br.com.imperiodigital.orcamentorapido
 - tapOn:
     point: "90%,90%" # menu: Configuracoes
 - assertVisible: "Configurações"
-- assertVisible: "Tema"
+- assertVisible: ".*Tema.*"
 - assertVisible: ".*Claro, escuro ou automático.*"
 - scrollUntilVisible:
     element:

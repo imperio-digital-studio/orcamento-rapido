@@ -21,3 +21,5 @@ Mecânico, eletricista, pedreiro, pintor, encanador, diarista, técnico, instala
 
 ## Funções
 Orçamento/fatura numerado, PDF para WhatsApp, clientes, despesas, resumo do mês, controle de fiado e vencidos, backup criptografado, trava por senha/digital.
+
+Marca: © 2026 Império Digital. Todos os direitos reservados sobre a marca, nome e logo Império Digital e sobre os textos/imagens próprios do estúdio. Código aberto sob a licença do repositório, atribuições mantidas.

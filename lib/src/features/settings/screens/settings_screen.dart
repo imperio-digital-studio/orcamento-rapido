@@ -304,6 +304,10 @@ final class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const SizedBox(height: AppSpacing.lg),
           const SectionHeader(title: 'Apoiar o app ❤️'),
           const DonationCard(),
+          const SizedBox(height: AppSpacing.lg),
+          Center(child: Image.asset('assets/brand/logo-imperio-digital.png', height: 72)),
+          const Center(child: Text('Império Digital', style: TextStyle(fontWeight: FontWeight.bold))),
+          const Center(child: Text('Estúdio independente de apps gratuitos')),
         ],
       ),
     );

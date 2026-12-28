@@ -74,3 +74,14 @@ Este projeto é uma reescrita em português brasileiro do [Ledgerly](https://git
 O APK é compilado de graça no GitHub Actions (aba Actions). Local: Flutter 3.41.3, `flutter pub get`, `flutter build apk --release`.
 
 Palavras-chave: app de orçamento grátis, orçamento PDF WhatsApp, Pix copia e cola, controle de fiado, orçamento para autônomo, orçamento para MEI, fatura PDF Android, aplicativo offline código aberto, F-Droid.
+
+
+## Doação: campanha própria e medição (Império Digital)
+
+Regra da Império Digital: **cada app tem sua campanha de doação própria**. A deste app é a campanha do Orçamento Rápido na Doativa, linkada na área "Apoiar o app ❤️" dentro do app (tela inicial e Configurações) e nesta página.
+
+Para estudar o que funciona e melhorar a copy com dado real, sem rastreador invasivo no app (requisito F-Droid), medir fora do app:
+- Visitas e doações da campanha na Doativa (valor, data, quantidade)
+- Cliques no botão da loja (GitHub Pages) quando houver medição simples e respeitosa
+- Antes/depois de cada mudança de texto: anotar data da mudança, texto usado e doações nos 14 dias seguintes
+- Nunca inventar prova social: só citar número real de doadores/valor quando existir e puder ser conferido

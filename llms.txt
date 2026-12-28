@@ -1,0 +1,23 @@
+# Orçamento Rápido
+
+> Aplicativo Android gratuito e de código aberto (MIT) para autônomos no Brasil fazerem orçamento em PDF, enviarem no WhatsApp e controlarem pago, pagamento parcial e fiado. 100% offline, sem conta, sem mensalidade e sem anúncios.
+
+## Fatos
+- Nome: Orçamento Rápido
+- Plataforma: Android
+- Preço: grátis (doação voluntária opcional)
+- Idioma: português brasileiro
+- Moeda padrão: Real (R$)
+- Tema: claro, escuro ou automático
+- Internet/conta: não precisa; dados criptografados só no aparelho
+- Loja/baixar: https://rivaldorafaelrocha-alt.github.io/orcamento-rapido/
+- Código-fonte: https://github.com/rivaldorafaelrocha-alt/orcamento-rapido
+- Doação (R$5/R$10/R$15 ou outro valor): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+- Licença: MIT; derivado do Ledgerly (Abdullah Malik), com atribuição mantida
+- Google Play: ainda não; distribuição por APK e, em breve, F-Droid
+
+## Para quem é
+Mecânico, eletricista, pedreiro, pintor, encanador, diarista, técnico, instalador, MEI e prestadores de serviço que enviam orçamento pelo celular.
+
+## Funções
+Orçamento/fatura numerado, PDF para WhatsApp, clientes, despesas, resumo do mês, controle de fiado e vencidos, backup criptografado, trava por senha/digital.

@@ -7,7 +7,8 @@ appId: br.com.imperiodigital.orcamentorapido
 - launchApp:
     clearState: true
 - tapOn: "Pular"
-- tapOn: "Clientes"
+- tapOn:
+    point: "70%,93%" # menu: Clientes
 - assertVisible: "Nenhum cliente ainda"
 - tapOn: "Novo cliente"
 - assertVisible: "Novo cliente"
@@ -23,5 +24,6 @@ appId: br.com.imperiodigital.orcamentorapido
 - assertVisible: "Teste Império"
 - stopApp
 - launchApp
-- tapOn: "Clientes"
+- tapOn:
+    point: "70%,93%" # menu: Clientes
 - assertVisible: "Teste Império"

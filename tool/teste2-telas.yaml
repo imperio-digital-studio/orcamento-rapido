@@ -7,13 +7,17 @@ appId: br.com.imperiodigital.orcamentorapido
 - assertVisible: "Pular"
 - tapOn: "Pular"
 - assertVisible: "Bem-vindo ao Orçamento Rápido"
-- tapOn: "Cobranças"
+- tapOn:
+    point: "30%,93%" # menu: Cobrancas
 - assertVisible: "Nenhuma cobrança ainda"
-- tapOn: "Despesas"
+- tapOn:
+    point: "50%,93%" # menu: Despesas
 - assertVisible: "Nenhuma despesa ainda"
-- tapOn: "Clientes"
+- tapOn:
+    point: "70%,93%" # menu: Clientes
 - assertVisible: "Nenhum cliente ainda"
-- tapOn: "Configurações"
+- tapOn:
+    point: "90%,93%" # menu: Configuracoes
 - assertVisible: "Tema"
 - assertVisible: ".*Claro, escuro ou automático.*"
 - scrollUntilVisible:
@@ -23,5 +27,6 @@ appId: br.com.imperiodigital.orcamentorapido
     timeout: 60000
 - assertVisible: "Apoiar agora"
 - assertVisible: ".*Império Digital.*"
-- tapOn: "Início"
-- assertVisible: "Início"
+- tapOn:
+    point: "10%,93%" # menu: Inicio
+- assertVisible: "Bem-vindo ao Orçamento Rápido"

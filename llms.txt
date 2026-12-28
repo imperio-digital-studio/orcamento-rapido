@@ -1,4 +1,4 @@
-# Orçamento Rápido
+# Orçamento Rápido — Império Digital
 
 > Aplicativo Android gratuito e de código aberto (MIT) para autônomos no Brasil fazerem orçamento em PDF, enviarem no WhatsApp e controlarem pago, pagamento parcial e fiado. 100% offline, sem conta, sem mensalidade e sem anúncios.
 
